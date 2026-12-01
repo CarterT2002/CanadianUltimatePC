@@ -2,504 +2,133 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=69a724be-a9be-490b-aea8-31a77e054e80
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Canadian Ultimate PC | The Passionate Builders — Windsor-Essex, ON</title>
   <style>
     :root {
-      --bg: #111319;
-      --bg-elevated: #171a23;
-      --surface: #1b1f2a;
-      --surface-hover: #222736;
-      --border: #2c3244;
-      --crimson: #ff4d26;
-      --amber: #f58a1f;
-      --gold: #f5d68a;
-      --text: #f8fafc;
-      --text-muted: #9ca3af;
-      --success: #10b981;
+      --bg:#111319;--surface:#1b1f2a;--surface-hover:#222736;--border:#2c3244;
+      --crimson:#ff4d26;--amber:#f58a1f;--gold:#f5d68a;--text:#f8fafc;--text-muted:#9ca3af;--success:#10b981;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(255, 77, 38, 0.08), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(245, 138, 31, 0.07), transparent 40%),
-        linear-gradient(rgba(245, 214, 138, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(245, 214, 138, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top Announcement Strip */
-    .top-bar {
-      background: linear-gradient(90deg, #1a1214, #261612, #1a1214);
-      border-bottom: 1px solid rgba(255, 77, 38, 0.3);
-      padding: 0.45rem 1rem;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--gold);
-      font-weight: 600;
-    }
-    .top-bar a { color: #fff; text-decoration: underline; font-weight: 700; }
-
-    /* Sticky Header & Page Navigation */
-    header {
-      background: rgba(17, 19, 25, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.95rem 1.5rem;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .nav-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      cursor: pointer;
-    }
-
-    .brand-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--crimson), var(--amber));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 1.05rem;
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(255, 77, 38, 0.35);
-      letter-spacing: -0.03em;
-    }
-
-    .brand-text h1 {
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-    .brand-text h1 span { color: var(--crimson); }
-    .brand-text p {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-top: 0.15rem;
-    }
-
-    .page-nav {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .nav-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 0.55rem 1.05rem;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .nav-pill:hover {
-      border-color: var(--amber);
-      color: #fff;
-    }
-    .nav-pill.active {
-      background: linear-gradient(135deg, var(--crimson), var(--amber));
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(255, 77, 38, 0.35);
-    }
-
-    /* Page Sections */
-    .page-view {
-      display: none;
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.75rem 1.5rem 3.5rem;
-      flex: 1;
-    }
-    .page-view.active { display: block; }
-
-    /* Compact Inventory Header */
-    .inventory-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .inventory-banner h2 { font-size: 1.45rem; font-weight: 800; }
-    .inventory-banner p { color: var(--text-muted); font-size: 0.9rem; }
-
-    .stats-strip {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
-    .stat-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 0.55rem 0.95rem;
-      border-radius: 10px;
-      text-align: center;
-    }
-    .stat-box strong { display: block; color: var(--gold); font-size: 1.05rem; }
-    .stat-box span { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-
-    /* Filter & Search Controls */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-    }
-
-    .filter-tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; }
-
-    .filter-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 0.5rem 0.9rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-    .filter-btn.active {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #fff;
-    }
-
-    .search-sort {
-      display: flex;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-      flex: 1;
-      justify-content: flex-end;
-      min-width: 240px;
-    }
-
-    input[type="search"], select {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.55rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-    }
-    input[type="search"] { min-width: 210px; }
-
-    /* Inventory Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--amber);
-    }
-
-    .photo-slot {
-      height: 175px;
-      background: linear-gradient(135deg, #151822, #1f2433);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .photo-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      cursor: pointer;
-    }
-    .photo-slot .cam-icon {
-      font-size: 1.5rem;
-      margin-bottom: 0.25rem;
-      opacity: 0.7;
-    }
-
-    .card-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
-    .sys-id {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--gold);
-      background: rgba(245, 214, 138, 0.12);
-      border: 1px solid rgba(245, 214, 138, 0.25);
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
-    .tier-tag { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
-
-    .card h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 0.25rem; color: #fff; }
-    .gpu-highlight { font-size: 0.9rem; font-weight: 700; color: var(--amber); margin-bottom: 0.65rem; }
-
-    .tag-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
-    .game-tag {
-      font-size: 0.7rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      padding: 0.15rem 0.5rem;
-      border-radius: 5px;
-    }
-
-    .spec-list {
-      list-style: none;
-      margin-bottom: 1rem;
-      border-top: 1px solid var(--border);
-      padding-top: 0.65rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-    .spec-list li {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.25rem 0;
-      border-bottom: 1px dashed rgba(255,255,255,0.06);
-      gap: 0.5rem;
-    }
-    .spec-list li span:first-child { color: #cbd5e1; font-weight: 600; flex-shrink: 0; }
-    .spec-list li span:last-child { text-align: right; }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border);
-      gap: 0.65rem;
-    }
-    .price { font-size: 1.35rem; font-weight: 900; color: #fff; }
-    .price small { font-size: 0.74rem; font-weight: 600; color: var(--gold); }
-
-    .btn-group { display: flex; gap: 0.45rem; }
-    .btn { border: none; border-radius: 8px; padding: 0.55rem 0.85rem; font-size: 0.83rem; font-weight: 700; cursor: pointer; }
-    .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
-    .btn-primary { background: linear-gradient(135deg, var(--crimson), var(--amber)); color: #fff; }
-
-    /* Standards & Custom Pages */
-    .section-header { margin-bottom: 1.75rem; }
-    .section-header h2 { font-size: 1.85rem; font-weight: 900; margin-bottom: 0.4rem; }
-    .section-header p { color: var(--text-muted); max-width: 720px; }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
-    .pillar-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.4rem;
-    }
-    .pillar-card h3 { color: var(--gold); font-size: 1.08rem; margin-bottom: 0.5rem; }
-    .pillar-card p { color: var(--text-muted); font-size: 0.9rem; }
-
-    .checklist-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
-    }
-    .checklist-box h3 { margin-bottom: 1rem; color: #fff; }
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 0.75rem;
-      list-style: none;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-    .checklist-grid li::before { content: "✓ "; color: var(--success); font-weight: 900; }
-
-    .custom-layout {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.5rem;
-    }
-    .custom-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
-    }
-    .tier-item {
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .tier-item:last-child { border-bottom: none; }
-    .tier-item strong { color: var(--amber); display: block; font-size: 0.98rem; }
-    .tier-item span { color: var(--text-muted); font-size: 0.85rem; }
-
-    /* Form & Modal */
-    .form-group { margin-bottom: 0.9rem; }
-    .form-group label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.3rem; font-weight: 600; }
-    .form-group input, .form-group textarea, .form-group select {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.65rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      display: none;
-      place-items: center;
-      padding: 1rem;
-      z-index: 100;
-    }
-    .modal-backdrop.open { display: grid; }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 540px;
-      width: 100%;
-      padding: 1.45rem;
-      position: relative;
-      max-height: 92vh;
-      overflow-y: auto;
-    }
-    .close-modal {
-      position: absolute;
-      top: 0.85rem;
-      right: 1rem;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.65rem;
-      cursor: pointer;
-    }
-    .modal h3 { font-size: 1.25rem; margin: 0.45rem 0 0.25rem; }
-    .modal-price { font-size: 1.35rem; font-weight: 900; color: var(--gold); margin-bottom: 0.95rem; }
-    .modal-specs {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.95rem;
-      margin-bottom: 1.1rem;
-      font-size: 0.86rem;
-    }
-    .modal-specs p { margin-bottom: 0.4rem; }
-
-    footer {
-      border-top: 1px solid var(--border);
-      background: #0d0f14;
-      padding: 1.75rem 1.5rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.84rem;
-    }
-    footer strong { color: #fff; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at 15% 10%,rgba(255,77,38,.08),transparent 40%),radial-gradient(circle at 85% 20%,rgba(245,138,31,.07),transparent 40%),linear-gradient(rgba(245,214,138,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,214,138,.03) 1px,transparent 1px);background-size:100% 100%,100% 100%,44px 44px,44px 44px;color:var(--text);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+    .top-bar{background:linear-gradient(90deg,#1a1214,#261612,#1a1214);border-bottom:1px solid rgba(255,77,38,.3);padding:.45rem 1rem;text-align:center;font-size:.82rem;color:var(--gold);font-weight:600}
+    .top-bar a{color:#fff;text-decoration:underline;font-weight:700}
+    header{background:rgba(17,19,25,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.95rem 1.5rem;position:sticky;top:0;z-index:50}
+    .nav-container{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.85rem;cursor:pointer}
+    .brand-badge{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--crimson),var(--amber));display:grid;place-items:center;font-weight:900;font-size:1.05rem;color:#fff;box-shadow:0 4px 16px rgba(255,77,38,.35);letter-spacing:-.03em}
+    .brand-text h1{font-size:1.25rem;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;line-height:1.1}
+    .brand-text h1 span{color:var(--crimson)}
+    .brand-text p{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:.15rem}
+    .page-nav{display:flex;gap:.5rem;flex-wrap:wrap}
+    .nav-pill{background:var(--surface);border:1px solid var(--border);color:var(--text-muted);padding:.55rem 1.05rem;border-radius:999px;font-size:.86rem;font-weight:700;cursor:pointer;transition:all .16s ease}
+    .nav-pill:hover{border-color:var(--amber);color:#fff}
+    .nav-pill.active{background:linear-gradient(135deg,var(--crimson),var(--amber));border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(255,77,38,.35)}
+    .page-view{display:none;max-width:1280px;width:100%;margin:0 auto;padding:1.75rem 1.5rem 3.5rem;flex:1}
+    .page-view.active{display:block}
+    .inventory-banner{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    .inventory-banner h2{font-size:1.45rem;font-weight:800}
+    .inventory-banner p{color:var(--text-muted);font-size:.9rem}
+    .stats-strip{display:flex;gap:1.25rem;flex-wrap:wrap}
+    .stat-box{background:var(--bg);border:1px solid var(--border);padding:.55rem .95rem;border-radius:10px;text-align:center}
+    .stat-box strong{display:block;color:var(--gold);font-size:1.05rem}
+    .stat-box span{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
+    .controls{display:flex;flex-wrap:wrap;gap:.85rem;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+    .filter-tabs{display:flex;gap:.45rem;flex-wrap:wrap}
+    .filter-btn{background:var(--surface);border:1px solid var(--border);color:var(--text-muted);padding:.5rem .9rem;border-radius:8px;cursor:pointer;font-size:.84rem;font-weight:600}
+    .filter-btn.active{background:var(--crimson);border-color:var(--crimson);color:#fff}
+    .search-sort{display:flex;gap:.65rem;flex-wrap:wrap;flex:1;justify-content:flex-end;min-width:240px}
+    input[type="search"],select{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.55rem .85rem;border-radius:8px;font-size:.88rem}
+    input[type="search"]{min-width:210px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.35rem}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .16s ease,border-color .16s ease}
+    .card:hover{transform:translateY(-3px);border-color:var(--amber)}
+    .photo-slot{height:175px;background:linear-gradient(135deg,#151822,#1f2433);border-bottom:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-muted);font-size:.82rem;position:relative;overflow:hidden}
+    .photo-slot img{width:100%;height:100%;object-fit:cover;cursor:pointer}
+    .photo-slot .cam-icon{font-size:1.5rem;margin-bottom:.25rem;opacity:.7}
+    .sold-badge{background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.45);color:var(--success);font-size:.74rem;font-weight:800;padding:.2rem .55rem;border-radius:6px;letter-spacing:.05em;text-transform:uppercase}
+    #page-sold .photo-slot::after{content:"SOLD";position:absolute;top:10px;right:10px;background:rgba(17,19,25,.9);border:1px solid var(--success);color:var(--success);font-size:.72rem;font-weight:900;padding:.2rem .55rem;border-radius:6px;letter-spacing:.08em}
+    #page-sold .card:hover{border-color:var(--success)}
+    .card-body{padding:1.2rem;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem}
+    .sys-id{font-size:.76rem;font-weight:800;color:var(--gold);background:rgba(245,214,138,.12);border:1px solid rgba(245,214,138,.25);padding:.2rem .55rem;border-radius:6px}
+    .tier-tag{font-size:.74rem;color:var(--text-muted);font-weight:600}
+    .card h3{font-size:1.06rem;font-weight:700;margin-bottom:.25rem;color:#fff}
+    .gpu-highlight{font-size:.9rem;font-weight:700;color:var(--amber);margin-bottom:.65rem}
+    .tag-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.85rem}
+    .game-tag{font-size:.7rem;background:var(--bg);border:1px solid var(--border);color:#cbd5e1;padding:.15rem .5rem;border-radius:5px}
+    .spec-list{list-style:none;margin-bottom:1rem;border-top:1px solid var(--border);padding-top:.65rem;font-size:.82rem;color:var(--text-muted)}
+    .spec-list li{display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px dashed rgba(255,255,255,.06);gap:.5rem}
+    .spec-list li span:first-child{color:#cbd5e1;font-weight:600;flex-shrink:0}
+    .spec-list li span:last-child{text-align:right}
+    .card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:.75rem;border-top:1px solid var(--border);gap:.65rem}
+    .price{font-size:1.35rem;font-weight:900;color:#fff}
+    .price small{font-size:.74rem;font-weight:600;color:var(--gold)}
+    .btn-group{display:flex;gap:.45rem}
+    .btn{border:none;border-radius:8px;padding:.55rem .85rem;font-size:.83rem;font-weight:700;cursor:pointer}
+    .btn-secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+    .btn-primary{background:linear-gradient(135deg,var(--crimson),var(--amber));color:#fff}
+    .section-header{margin-bottom:1.75rem}
+    .section-header h2{font-size:1.85rem;font-weight:900;margin-bottom:.4rem}
+    .section-header p{color:var(--text-muted);max-width:720px}
+    .pillars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-bottom:2rem}
+    .pillar-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.4rem}
+    .pillar-card h3{color:var(--gold);font-size:1.08rem;margin-bottom:.5rem}
+    .pillar-card p{color:var(--text-muted);font-size:.9rem}
+    .checklist-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+    .checklist-box h3{margin-bottom:1rem;color:#fff}
+    .checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;list-style:none;font-size:.9rem;color:#cbd5e1}
+    .checklist-grid li::before{content:"✓ ";color:var(--success);font-weight:900}
+    .custom-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.5rem}
+    .custom-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+    .tier-item{padding:.85rem 0;border-bottom:1px solid var(--border)}
+    .tier-item:last-child{border-bottom:none}
+    .tier-item strong{color:var(--amber);display:block;font-size:.98rem}
+    .tier-item span{color:var(--text-muted);font-size:.85rem}
+    .form-group{margin-bottom:.9rem}
+    .form-group label{display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.3rem;font-weight:600}
+    .form-group input,.form-group textarea,.form-group select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.65rem .85rem;border-radius:8px;font-size:.9rem}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;place-items:center;padding:1rem;z-index:100}
+    .modal-backdrop.open{display:grid}
+    .modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;max-width:540px;width:100%;padding:1.45rem;position:relative;max-height:92vh;overflow-y:auto}
+    .close-modal{position:absolute;top:.85rem;right:1rem;background:transparent;border:none;color:var(--text-muted);font-size:1.65rem;cursor:pointer}
+    .modal h3{font-size:1.25rem;margin:.45rem 0 .25rem}
+    .modal-price{font-size:1.35rem;font-weight:900;color:var(--gold);margin-bottom:.95rem}
+    .modal-specs{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.95rem;margin-bottom:1.1rem;font-size:.86rem}
+    .modal-specs p{margin-bottom:.4rem}
+    footer{border-top:1px solid var(--border);background:#0d0f14;padding:1.75rem 1.5rem;text-align:center;color:var(--text-muted);font-size:.84rem}
+    footer strong{color:#fff}
   </style>
 </head>
 <body>
-
-  <div class="top-bar">
-    Windsor-Essex County, ON &bull; Local Pickup &amp; Live Power-On Demos &bull; Text or Call <a href="tel:+15198170957">519-817-0957</a>
-  </div>
-
+  <div class="top-bar">Windsor-Essex County, ON &bull; Local Pickup &amp; Live Power-On Demos &bull; Text or Call <a href="tel:+15198170957">519-817-0957</a></div>
   <header>
     <div class="nav-container">
       <div class="brand" data-page-target="inventory">
         <div class="brand-badge">CUPC</div>
-        <div class="brand-text">
-          <h1>Canadian <span>Ultimate PC</span></h1>
-          <p>The Passionate Builders</p>
-        </div>
+        <div class="brand-text"><h1>Canadian <span>Ultimate PC</span></h1><p>The Passionate Builders</p></div>
       </div>
-
       <nav class="page-nav" id="pageNav">
-        <button type="button" class="nav-pill active" data-page="inventory">In-Stock PCs (21)</button>
+        <button type="button" class="nav-pill active" data-page="inventory" id="navInStockBtn">In-Stock PCs (19)</button>
+        <button type="button" class="nav-pill" data-page="sold" id="navSoldBtn">Previously Sold (2)</button>
         <button type="button" class="nav-pill" data-page="standards">Our Standards</button>
         <button type="button" class="nav-pill" data-page="custom">Custom Orders</button>
       </nav>
     </div>
   </header>
 
-  <!-- PAGE 1: IN-STOCK PCS -->
   <section class="page-view active" id="page-inventory">
     <div class="inventory-banner">
-      <div>
-        <h2>In-Stock Gaming &amp; Workstation PCs</h2>
-        <p>Every system is built, thermally stress-tested, and ready for live in-person demo in Windsor-Essex.</p>
-      </div>
+      <div><h2>In-Stock Gaming &amp; Workstation PCs</h2><p>Every system is built, thermally stress-tested, and ready for live in-person demo in Windsor-Essex.</p></div>
       <div class="stats-strip">
-        <div class="stat-box"><strong>21</strong><span>Builds Ready</span></div>
+        <div class="stat-box"><strong id="statInStockCount">19</strong><span>Builds Ready</span></div>
         <div class="stat-box"><strong>$250 – $3,950</strong><span>CAD Range</span></div>
         <div class="stat-box"><strong>Windsor, ON</strong><span>Local Pickup</span></div>
       </div>
     </div>
-
     <div class="controls">
       <div class="filter-tabs" id="filterTabs">
-        <button type="button" class="filter-btn active" data-tier="all">All Builds (21)</button>
+        <button type="button" class="filter-btn active" data-tier="all" id="filterAllBtn">All Builds (19)</button>
         <button type="button" class="filter-btn" data-tier="ultra">1440p / 4K Flagship</button>
         <button type="button" class="filter-btn" data-tier="mid">1080p High / 1440p</button>
         <button type="button" class="filter-btn" data-tier="starter">Budget &amp; Esports</button>
@@ -507,42 +136,34 @@
       <div class="search-sort">
         <input type="search" id="searchInput" placeholder="Search CPU, GPU (e.g. RX 5700 XT, RTX)..." />
         <select id="sortSelect">
-          <option value="id-asc">Build # (1 to 21)</option>
+          <option value="id-asc">Build # (Low to High)</option>
           <option value="price-desc">Price: High to Low</option>
           <option value="price-asc">Price: Low to High</option>
         </select>
       </div>
     </div>
-
     <main class="grid" id="inventoryGrid"></main>
   </section>
 
-  <!-- PAGE 2: OUR STANDARDS -->
+  <section class="page-view" id="page-sold">
+    <div class="inventory-banner">
+      <div><h2>Previously Sold Computers</h2><p>Custom gaming and workstation builds recently stress-tested, demonstrated, and delivered across Windsor-Essex.</p></div>
+      <div class="stats-strip">
+        <div class="stat-box"><strong id="statSoldCount">2</strong><span>Systems Delivered</span></div>
+        <div class="stat-box"><strong>100%</strong><span>Live Demo Verified</span></div>
+      </div>
+    </div>
+    <main class="grid" id="soldGrid"></main>
+  </section>
+
   <section class="page-view" id="page-standards">
-    <div class="section-header">
-      <h2>The Canadian Ultimate PC Standard</h2>
-      <p>We build computers the way enthusiasts expect them—properly cooled, cleanly wired, and verified under full load before you ever spend a dollar.</p>
-    </div>
-
+    <div class="section-header"><h2>The Canadian Ultimate PC Standard</h2><p>We build computers the way enthusiasts expect them—properly cooled, cleanly wired, and verified under full load before you ever spend a dollar.</p></div>
     <div class="pillars-grid">
-      <div class="pillar-card">
-        <h3>1. Full-Load Thermal Stress Testing</h3>
-        <p>Every desktop goes through multi-hour CPU and GPU load testing to verify clock stability, safe temperatures, and quiet fan curves.</p>
-      </div>
-      <div class="pillar-card">
-        <h3>2. Clean, Bloat-Free Windows Setup</h3>
-        <p>Systems with storage receive a fresh, updated Windows installation with current chipset and GPU drivers—zero trialware or junk software.</p>
-      </div>
-      <div class="pillar-card">
-        <h3>3. Live In-Person Power-On Demo</h3>
-        <p>Pick up locally in Windsor-Essex and watch your PC boot, run benchmarks, and verify every spec live on screen before paying.</p>
-      </div>
-      <div class="pillar-card">
-        <h3>4. Transparent CAD Pricing</h3>
-        <p>All prices are listed upfront in Canadian Dollars with zero hidden shop fees. Cash or Interac e-Transfer accepted at pickup.</p>
-      </div>
+      <div class="pillar-card"><h3>1. Full-Load Thermal Stress Testing</h3><p>Every desktop goes through multi-hour CPU and GPU load testing to verify clock stability, safe temperatures, and quiet fan curves.</p></div>
+      <div class="pillar-card"><h3>2. Clean, Bloat-Free Windows Setup</h3><p>Systems with storage receive a fresh, updated Windows installation with current chipset and GPU drivers—zero trialware or junk software.</p></div>
+      <div class="pillar-card"><h3>3. Live In-Person Power-On Demo</h3><p>Pick up locally in Windsor-Essex and watch your PC boot, run benchmarks, and verify every spec live on screen before paying.</p></div>
+      <div class="pillar-card"><h3>4. Transparent CAD Pricing</h3><p>All prices are listed upfront in Canadian Dollars with zero hidden shop fees. Cash or Interac e-Transfer accepted at pickup.</p></div>
     </div>
-
     <div class="checklist-box">
       <h3>Pre-Sale Bench Inspection Checklist</h3>
       <ul class="checklist-grid">
@@ -556,61 +177,28 @@
     </div>
   </section>
 
-  <!-- PAGE 3: CUSTOM ORDERS -->
   <section class="page-view" id="page-custom">
-    <div class="section-header">
-      <h2>Custom PC Builds &amp; Part Sourcing</h2>
-      <p>Looking for a specific colour theme, case style, or target frame rate? Tell us your budget in CAD and we will put together a tailored parts list.</p>
-    </div>
-
+    <div class="section-header"><h2>Custom PC Builds &amp; Part Sourcing</h2><p>Looking for a specific colour theme, case style, or target frame rate? Tell us your budget in CAD and we will put together a tailored parts list.</p></div>
     <div class="custom-layout">
       <div class="custom-card">
-        <h3 style="margin-bottom:0.75rem; color:#fff;">Popular Custom Build Tiers (CAD)</h3>
-        <div class="tier-item">
-          <strong>$600 – $950 CAD &bull; 1080p High-FPS &amp; Esports</strong>
-          <span>Great for Fortnite, Warzone, Valorant, CS2, and GTA V with clean RGB or fishtank cases.</span>
-        </div>
-        <div class="tier-item">
-          <strong>$1,100 – $1,850 CAD &bull; 1440p Ultra &amp; Streaming</strong>
-          <span>High-refresh 1440p gaming, liquid cooling options, NVMe storage, and modern RTX/Radeon GPUs.</span>
-        </div>
-        <div class="tier-item">
-          <strong>$2,200 – $4,000+ CAD &bull; 4K Flagship &amp; Creator</strong>
-          <span>Top-tier i7/i9 or Ryzen X3D processors paired with RTX 5070/5080 or RX 9070 XT graphics.</span>
-        </div>
+        <h3 style="margin-bottom:.75rem;color:#fff">Popular Custom Build Tiers (CAD)</h3>
+        <div class="tier-item"><strong>$600 – $950 CAD &bull; 1080p High-FPS &amp; Esports</strong><span>Great for Fortnite, Warzone, Valorant, CS2, and GTA V with clean RGB or fishtank cases.</span></div>
+        <div class="tier-item"><strong>$1,100 – $1,850 CAD &bull; 1440p Ultra &amp; Streaming</strong><span>High-refresh 1440p gaming, liquid cooling options, NVMe storage, and modern RTX/Radeon GPUs.</span></div>
+        <div class="tier-item"><strong>$2,200 – $4,000+ CAD &bull; 4K Flagship &amp; Creator</strong><span>Top-tier i7/i9 or Ryzen X3D processors paired with RTX 5070/5080 or RX 9070 XT graphics.</span></div>
       </div>
-
       <div class="custom-card">
-        <h3 style="margin-bottom:0.85rem; color:#fff;">Request a Custom Build Quote</h3>
+        <h3 style="margin-bottom:.85rem;color:#fff">Request a Custom Build Quote</h3>
         <form id="customOrderForm">
-          <div class="form-group">
-            <label for="custName">Your Name *</label>
-            <input type="text" id="custName" required placeholder="e.g. Jordan" />
-          </div>
-          <div class="form-group">
-            <label for="custPhone">Your Callback Phone Number *</label>
-            <input type="tel" id="custPhone" required placeholder="e.g. 519-555-0142" />
-          </div>
-          <div class="form-group">
-            <label for="custBudget">Target Budget (CAD)</label>
-            <select id="custBudget">
-              <option value="$500 - $800 CAD">$500 – $800 CAD</option>
-              <option value="$800 - $1,300 CAD">$800 – $1,300 CAD</option>
-              <option value="$1,300 - $2,000 CAD" selected>$1,300 – $2,000 CAD</option>
-              <option value="$2,000 - $3,500+ CAD">$2,000 – $3,500+ CAD</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="custDetails">Games / Software / Colour Preferences</label>
-            <textarea id="custDetails" rows="3" required placeholder="e.g. All-white fishtank case, 1440p Warzone &amp; Apex Legends..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%; padding:0.75rem;">Send Custom Quote via Text (519-817-0957)</button>
+          <div class="form-group"><label for="custName">Your Name *</label><input type="text" id="custName" required placeholder="e.g. Jordan" /></div>
+          <div class="form-group"><label for="custPhone">Your Callback Phone Number *</label><input type="tel" id="custPhone" required placeholder="e.g. 519-555-0142" /></div>
+          <div class="form-group"><label for="custBudget">Target Budget (CAD)</label><select id="custBudget"><option value="$500 - $800 CAD">$500 – $800 CAD</option><option value="$800 - $1,300 CAD">$800 – $1,300 CAD</option><option value="$1,300 - $2,000 CAD" selected>$1,300 – $2,000 CAD</option><option value="$2,000 - $3,500+ CAD">$2,000 – $3,500+ CAD</option></select></div>
+          <div class="form-group"><label for="custDetails">Games / Software / Colour Preferences</label><textarea id="custDetails" rows="3" required placeholder="e.g. All-white fishtank case, 1440p Warzone &amp; Apex Legends..."></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:.75rem">Send Custom Quote via Text (519-817-0957)</button>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- INQUIRY MODAL -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
       <button type="button" class="close-modal" id="closeModal" aria-label="Close">&times;</button>
@@ -618,544 +206,87 @@
       <h3 id="modalTitle">System Title</h3>
       <div class="modal-price" id="modalPrice">$3,950 CAD</div>
       <div class="modal-specs" id="modalSpecs"></div>
-
       <form id="inquiryForm">
-        <div class="form-group">
-          <label for="buyerName">Your Name *</label>
-          <input type="text" id="buyerName" required placeholder="Enter your name" />
-        </div>
-        <div class="form-group">
-          <label for="buyerPhone">Your Callback Phone Number *</label>
-          <input type="tel" id="buyerPhone" required placeholder="e.g. 519-555-0199" />
-        </div>
-        <div class="form-group">
-          <label for="buyerMsg">Message / Pickup Question</label>
-          <textarea id="buyerMsg" rows="3"></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; padding:0.75rem;">Send Text Message Inquiry to 519-817-0957</button>
+        <div class="form-group"><label for="buyerName">Your Name *</label><input type="text" id="buyerName" required placeholder="Enter your name" /></div>
+        <div class="form-group"><label for="buyerPhone">Your Callback Phone Number *</label><input type="tel" id="buyerPhone" required placeholder="e.g. 519-555-0199" /></div>
+        <div class="form-group"><label for="buyerMsg">Message / Pickup Question</label><textarea id="buyerMsg" rows="3"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:.75rem">Send Text Message Inquiry to 519-817-0957</button>
       </form>
     </div>
   </div>
 
-  <footer>
-    <p><strong>Canadian Ultimate PC &mdash; The Passionate Builders</strong> &bull; Windsor-Essex County, Ontario &bull; Direct Line: <strong>519-817-0957</strong></p>
-  </footer>
+  <footer><p><strong>Canadian Ultimate PC &mdash; The Passionate Builders</strong> &bull; Windsor-Essex County, Ontario &bull; Direct Line: <strong>519-817-0957</strong></p></footer>
 
   <script>
     const SHOP_PHONE = "+15198170957";
     const systems = [
-  {
-    "id": 1,
-    "tier": "ultra",
-    "tierLabel": "4K Flagship Showcase",
-    "cpu": "Intel Core i9-13900K (24-Core / 32-Thread)",
-    "gpu": "Liquid-Cooled NVIDIA GeForce RTX 5080",
-    "cooler": "Lian Li 360mm AIO Liquid Cooler",
-    "mobo": "ASUS Z790 AYW WiFi W II",
-    "ram": "32GB Corsair Vengeance DDR5 6000MHz",
-    "storage": "Western Digital 2TB NVMe SSD",
-    "psu": "Lian Li 1200W White Power Supply",
-    "pcCase": "NZXT H9 Elite White Panoramic Case",
-    "games": [
-      "4K Ultra AAA",
-      "Cyberpunk 2077",
-      "4K Streaming",
-      "Creator"
-    ],
-    "price": 3950,
-    "image": ""
-  },
-  {
-    "id": 2,
-    "tier": "ultra",
-    "tierLabel": "1440p Ultra / 4K Enthusiast",
-    "cpu": "Intel Core i7-13700F (16-Core / 24-Thread)",
-    "gpu": "AMD Radeon RX 9070 XT 16GB",
-    "cooler": "Leopard 360p White Liquid Cooler",
-    "mobo": "B760 DDR4 Motherboard",
-    "ram": "32GB Corsair Vengeance DDR4 3600MHz",
-    "storage": "2TB NVMe SSD",
-    "psu": "Corsair 850W Power Supply",
-    "pcCase": "Lian Li Black Case with White Fans",
-    "games": [
-      "1440p Ultra",
-      "4K Gaming",
-      "Warzone",
-      "Starfield"
-    ],
-    "price": 2450,
-    "image": ""
-  },
-  {
-    "id": 3,
-    "tier": "ultra",
-    "tierLabel": "1440p Ultra / 4K Flagship",
-    "cpu": "AMD Ryzen 7 5800X (8-Core, OC @ 4.9GHz)",
-    "gpu": "MSI Ventus 2X RTX 5070",
-    "cooler": "Thermalright Phantom Spirit 120 SE",
-    "mobo": "X570 ATX Motherboard",
-    "ram": "32GB Corsair Vengeance RGB DDR4 3600MHz",
-    "storage": "1TB Samsung 980 Pro NVMe SSD",
-    "psu": "650W EVGA Power Supply",
-    "pcCase": "NZXT H510 with RGB & ARGB Fans",
-    "games": [
-      "1440p Ultra",
-      "DLSS Frame Gen",
-      "Warzone",
-      "Fortnite"
-    ],
-    "price": 1850,
-    "image": ""
-  },
-  {
-    "id": 4,
-    "tier": "ultra",
-    "tierLabel": "1440p High-Refresh Enthusiast",
-    "cpu": "AMD Ryzen 5 5600X3D (6-Core 3D V-Cache)",
-    "gpu": "ASUS NVIDIA GeForce RTX 4070 12GB",
-    "cooler": "NZXT 280mm LCD Liquid Cooler",
-    "mobo": "NZXT B550 Motherboard",
-    "ram": "16GB Crucial Ballistix Max DDR4 4400MHz",
-    "storage": "Solidigm 1TB NVMe PCIe 4.0 SSD",
-    "psu": "Seasonic 625W 80+ Gold Power Supply",
-    "pcCase": "NZXT H510 Case with 8 NZXT Fans",
-    "games": [
-      "1440p High-FPS",
-      "3D V-Cache",
-      "Valorant",
-      "Apex"
-    ],
-    "price": 1500,
-    "image": ""
-  },
-  {
-    "id": 5,
-    "tier": "ultra",
-    "tierLabel": "Custom Wall-Mounted Showcase",
-    "cpu": "Intel Core i9-10850K (10-Core, OC @ 5.2GHz)",
-    "gpu": "Sapphire Toxic RX 6900 XT 16GB (Liquid Cooled)",
-    "cooler": "Noctua NH-U12A Dual-Fan Cooler",
-    "mobo": "Z490 ATX Motherboard",
-    "ram": "32GB DDR4 3600MHz",
-    "storage": "2TB NVMe SSD",
-    "psu": "750W Power Supply",
-    "pcCase": "Open-Frame Wall-Mounted Case w/ RGB Fans",
-    "games": [
-      "1440p Ultra",
-      "Wall-Mount Art",
-      "4K Gaming",
-      "Streaming"
-    ],
-    "price": 1300,
-    "image": ""
-  },
-  {
-    "id": 6,
-    "tier": "ultra",
-    "tierLabel": "1440p White Fishtank Build",
-    "cpu": "AMD Ryzen 7 3800X (8-Core / 16-Thread)",
-    "gpu": "NVIDIA RTX 3070 Ti Founders Edition",
-    "cooler": "NZXT 240mm Liquid Cooler",
-    "mobo": "B450 Motherboard",
-    "ram": "24GB DDR4 2666MHz (Dual-Channel 2x8 + 2x4)",
-    "storage": "1TB NVMe SSD",
-    "psu": "750W Power Supply",
-    "pcCase": "White Panoramic Fishtank Case w/ RGB Fans",
-    "games": [
-      "1440p High",
-      "White Fishtank",
-      "Call of Duty",
-      "GTA V"
-    ],
-    "price": 1025,
-    "image": ""
-  },
-  {
-    "id": 7,
-    "tier": "mid",
-    "tierLabel": "Workstation & 1080p/1440p Gaming",
-    "cpu": "Intel Core i7-7820X (8-Core / 16-Thread)",
-    "gpu": "Gigabyte AORUS Extreme GTX 1080 Ti 11GB",
-    "cooler": "NZXT 280mm Liquid Cooler",
-    "mobo": "ASUS Deluxe X299 Motherboard",
-    "ram": "32GB DDR4 3200MHz (Quad-Channel)",
-    "storage": "1TB NVMe SSD",
-    "psu": "600W Thermaltake Power Supply",
-    "pcCase": "Phanteks Eclipse P500A Black Case",
-    "games": [
-      "1440p Gaming",
-      "11GB VRAM",
-      "Workstation",
-      "Editing"
-    ],
-    "price": 750,
-    "image": ""
-  },
-  {
-    "id": 8,
-    "tier": "mid",
-    "tierLabel": "1080p/1440p White ARGB Build",
-    "cpu": "AMD Ryzen 7 2700X (8-Core / 16-Thread)",
-    "gpu": "Gigabyte AORUS GTX 1080 Ti 11GB",
-    "cooler": "Montech HyperFlow Silent 240mm AIO",
-    "mobo": "MSI B550-A Pro Motherboard",
-    "ram": "32GB DDR4 2400MHz",
-    "storage": "Micron 2450 1TB Gen 4 NVMe SSD",
-    "psu": "Kylintech 700W Power Supply",
-    "pcCase": "CyberPowerPC Aventus 360V White Case",
-    "games": [
-      "1080p Ultra",
-      "1440p Gaming",
-      "11GB VRAM",
-      "Windows 11"
-    ],
-    "price": 750,
-    "image": ""
-  },
-  {
-    "id": 9,
-    "tier": "mid",
-    "tierLabel": "1080p Mainstream Gaming",
-    "cpu": "AMD Ryzen 5 3600 (6-Core / 12-Thread)",
-    "gpu": "ASUS ROG Strix RTX 3060 12GB",
-    "cooler": "AMD Wraith Stealth Cooler",
-    "mobo": "B450 Motherboard",
-    "ram": "16GB Corsair Vengeance RGB DDR4 3200MHz",
-    "storage": "500GB NVMe SSD",
-    "psu": "500W Power Supply",
-    "pcCase": "White Gaming Case with RGB Fans",
-    "games": [
-      "1080p Ultra",
-      "Ray Tracing",
-      "Fortnite",
-      "Warzone"
-    ],
-    "price": 700,
-    "image": ""
-  },
-  {
-    "id": 10,
-    "tier": "mid",
-    "tierLabel": "1080p Compact Predator Build",
-    "cpu": "Intel Core i5-11400F (6-Core / 12-Thread)",
-    "gpu": "MSI Ventus 3X RTX 3060 12GB",
-    "cooler": "Acer Predator Stock Cooler",
-    "mobo": "Acer OEM Motherboard",
-    "ram": "16GB DDR4 3200MHz",
-    "storage": "512GB NVMe SSD",
-    "psu": "Acer 500W Power Supply",
-    "pcCase": "Acer Predator Orion Chassis",
-    "games": [
-      "1080p High",
-      "DLSS",
-      "Compact Tower",
-      "Windows 11"
-    ],
-    "price": 675,
-    "image": ""
-  },
-  {
-    "id": 11,
-    "tier": "mid",
-    "tierLabel": "1080p/1440p ROG Strix Build",
-    "cpu": "AMD Ryzen 7 2700X (8-Core / 16-Thread)",
-    "gpu": "AMD Radeon RX 5700 XT 8GB",
-    "cooler": "AMD Wraith Prism RGB Cooler",
-    "mobo": "B350 Motherboard",
-    "ram": "16GB G.Skill DDR4 2400MHz",
-    "storage": "500GB SSD",
-    "psu": "600W Power Supply",
-    "pcCase": "ASUS ROG Strix Prebuilt Case",
-    "games": [
-      "1080p Ultra",
-      "1440p Gaming",
-      "8-Core CPU",
-      "Windows 11"
-    ],
-    "price": 650,
-    "image": ""
-  },
-  {
-    "id": 12,
-    "tier": "mid",
-    "tierLabel": "1080p White Fishtank",
-    "cpu": "Intel Core i5-9400 (6-Core)",
-    "gpu": "Sapphire Pulse AMD Radeon RX 6600 8GB",
-    "cooler": "Intel Stock Cooler",
-    "mobo": "B365M Motherboard",
-    "ram": "16GB DDR4 2666MHz",
-    "storage": "500GB Western Digital SSD",
-    "psu": "450W Corsair Power Supply",
-    "pcCase": "White Panoramic Fishtank Case",
-    "games": [
-      "1080p High",
-      "White Fishtank",
-      "Apex Legends",
-      "CS2"
-    ],
-    "price": 625,
-    "image": ""
-  },
-  {
-    "id": 13,
-    "tier": "mid",
-    "tierLabel": "Alienware Triad Collector Rig",
-    "cpu": "Intel Core i7-5960X (8-Core, OC @ 4.2GHz)",
-    "gpu": "AMD Radeon RX Vega 64 8GB",
-    "cooler": "Alienware 120mm Liquid Cooler",
-    "mobo": "Alienware X99 Motherboard",
-    "ram": "16GB Corsair Vengeance DDR4 2666MHz (Quad-Ch)",
-    "storage": "500GB SATA SSD",
-    "psu": "850W Factory Power Supply",
-    "pcCase": "Alienware Area-51 Triad Chassis",
-    "games": [
-      "Iconic Triad",
-      "8-Core HEDT",
-      "1080p Gaming",
-      "Collector"
-    ],
-    "price": 575,
-    "image": ""
-  },
-  {
-    "id": 14,
-    "tier": "mid",
-    "tierLabel": "1080p Liquid-Cooled Gaming",
-    "cpu": "Intel Core i7-7700K (4-Core, OC @ 4.9GHz)",
-    "gpu": "MSI Duke GTX 1070 Ti 8GB",
-    "cooler": "Asetek 120mm AIO Liquid Cooler",
-    "mobo": "ASUS Prime Z270-K Motherboard",
-    "ram": "16GB Corsair Dominator DDR4 2666MHz",
-    "storage": "500GB NVMe SSD",
-    "psu": "Corsair 600W Power Supply",
-    "pcCase": "Thermaltake Versa N21 Snow Case",
-    "games": [
-      "1080p High",
-      "Liquid Cooled",
-      "Fortnite",
-      "GTA V"
-    ],
-    "price": 550,
-    "image": ""
-  },
-  {
-    "id": 15,
-    "tier": "mid",
-    "tierLabel": "8-Core Value Gaming PC",
-    "cpu": "Intel Xeon E5-1660 v3 (8-Core, OC @ 4.3GHz)",
-    "gpu": "MSI Duke GTX 1080 8GB",
-    "cooler": "Cooler Master Hyper 212 Black Edition",
-    "mobo": "ASUS X99-E HEDT Motherboard",
-    "ram": "16GB DDR4 2666MHz (Quad-Channel)",
-    "storage": "Samsung 970 EVO+ 500GB NVMe SSD",
-    "psu": "Thermaltake 600W Power Supply",
-    "pcCase": "AZZA Fighter ATX RGB Case",
-    "games": [
-      "1080p High",
-      "8-Core / 16-Thread",
-      "Spider-Man 2",
-      "Horizon"
-    ],
-    "price": 525,
-    "image": ""
-  },
-  {
-    "id": 16,
-    "tier": "starter",
-    "tierLabel": "Black Fishtank Starter Rig",
-    "cpu": "AMD Ryzen 5 2600 (6-Core / 12-Thread)",
-    "gpu": "NVIDIA GeForce GTX 1660 Super 6GB",
-    "cooler": "AMD Wraith Stealth Cooler",
-    "mobo": "A320 Motherboard",
-    "ram": "12GB DDR4 2400MHz",
-    "storage": "360GB SSD + 1TB Hard Drive",
-    "psu": "500W Power Supply",
-    "pcCase": "Black Panoramic Fishtank w/ ARGB Fans",
-    "games": [
-      "1080p Esports",
-      "Black Fishtank",
-      "Rocket League",
-      "Minecraft"
-    ],
-    "price": 500,
-    "image": ""
-  },
-  {
-    "id": 17,
-    "tier": "starter",
-    "tierLabel": "Esports Liquid-Cooled Build",
-    "cpu": "Intel Core i7-4930K (6-Core / 12-Thread)",
-    "gpu": "NVIDIA GTX 980 Founders Edition 4GB",
-    "cooler": "Intel 120mm Liquid Cooler",
-    "mobo": "X79 Motherboard",
-    "ram": "12GB DDR3 1333MHz (Quad-Channel)",
-    "storage": "240GB SSD + 1TB Hard Drive",
-    "psu": "650W Corsair Power Supply",
-    "pcCase": "DeepCool Case w/ Custom Glass Side Panel",
-    "games": [
-      "1080p Esports",
-      "Liquid Cooled",
-      "Valorant",
-      "CS2"
-    ],
-    "price": 450,
-    "image": ""
-  },
-  {
-    "id": 18,
-    "tier": "starter",
-    "tierLabel": "1080p Budget Esports PC",
-    "cpu": "Intel Core i5-6500 (4-Core)",
-    "gpu": "AMD Radeon R9 Nano 4GB HBM",
-    "cooler": "Intel Stock Cooler",
-    "mobo": "H110 Motherboard",
-    "ram": "12GB DDR4 2400MHz",
-    "storage": "250GB SSD + 1TB Hard Drive",
-    "psu": "500W Power Supply",
-    "pcCase": "Compact Entry Case",
-    "games": [
-      "1080p Esports",
-      "Roblox",
-      "Minecraft",
-      "Fortnite"
-    ],
-    "price": 400,
-    "image": ""
-  },
-  {
-    "id": 19,
-    "tier": "starter",
-    "tierLabel": "Dual Liquid-Cooled Budget Rig",
-    "cpu": "Intel Xeon X5675 (6-Core, OC @ 4.2GHz)",
-    "gpu": "Liquid-Cooled AMD Radeon R9 290 4GB",
-    "cooler": "Corsair 120mm Liquid Cooler",
-    "mobo": "ASUS X58 P6T Motherboard",
-    "ram": "12GB DDR3 1600MHz",
-    "storage": "128GB SSD + 500GB Hard Drive",
-    "psu": "Corsair 650W Power Supply",
-    "pcCase": "Corsair Crystal 570X RGB Case",
-    "games": [
-      "Dual Liquid",
-      "Corsair 570X",
-      "Esports",
-      "Budget Rig"
-    ],
-    "price": 325,
-    "image": ""
-  },
-  {
-    "id": 20,
-    "tier": "starter",
-    "tierLabel": "Windows 11 Home / School / Light Gaming",
-    "cpu": "Intel Core i5-8400T (6-Core)",
-    "gpu": "Sapphire AMD Radeon RX 6400 4GB",
-    "cooler": "Intel Stock Cooler",
-    "mobo": "H310 Motherboard",
-    "ram": "8GB DDR4 2666MHz (2x4GB Dual-Channel)",
-    "storage": "128GB SSD + 500GB SSHD",
-    "psu": "300W Power Supply",
-    "pcCase": "Compact Case with Blue Fans",
-    "games": [
-      "Windows 11",
-      "School / Office",
-      "Roblox",
-      "Sims 4"
-    ],
-    "price": 315,
-    "image": ""
-  },
-  {
-    "id": 21,
-    "tier": "starter",
-    "tierLabel": "Entry Builder / BYO Storage Rig",
-    "cpu": "Intel Core i5-4690 (4-Core)",
-    "gpu": "MSI AMD Radeon RX 560 4GB",
-    "cooler": "Intel Stock Cooler",
-    "mobo": "H81M Motherboard",
-    "ram": "8GB DDR3 1600MHz",
-    "storage": "No Storage Included (Bring Your Own Drive / Optional Add-On)",
-    "psu": "300W Power Supply",
-    "pcCase": "TGD Gamer mATX Case with Green Fans",
-    "games": [
-      "Starter PC",
-      "BYO Storage",
-      "Minecraft",
-      "Valorant"
-    ],
-    "price": 250,
-    "image": ""
-  }
-];
+      {id:1,tier:"ultra",tierLabel:"4K Flagship Showcase",cpu:"Intel Core i9-13900K (24-Core / 32-Thread)",gpu:"Liquid-Cooled NVIDIA GeForce RTX 5080",cooler:"Lian Li 360mm AIO Liquid Cooler",mobo:"ASUS Z790 AYW WiFi W II",ram:"32GB Corsair Vengeance DDR5 6000MHz",storage:"Western Digital 2TB NVMe SSD",psu:"Lian Li 1200W White Power Supply",pcCase:"NZXT H9 Elite White Panoramic Case",games:["4K Ultra AAA","Cyberpunk 2077","4K Streaming","Creator"],price:3950,image:""},
+      {id:2,tier:"ultra",tierLabel:"1440p Ultra / 4K Enthusiast",cpu:"Intel Core i7-13700F (16-Core / 24-Thread)",gpu:"AMD Radeon RX 9070 XT 16GB",cooler:"Leopard 360p White Liquid Cooler",mobo:"B760 DDR4 Motherboard",ram:"32GB Corsair Vengeance DDR4 3600MHz",storage:"2TB NVMe SSD",psu:"Corsair 850W Power Supply",pcCase:"Lian Li Black Case with White Fans",games:["1440p Ultra","4K Gaming","Warzone","Starfield"],price:2450,image:""},
+      {id:3,tier:"ultra",tierLabel:"1440p Ultra / 4K Flagship",cpu:"AMD Ryzen 7 5800X (8-Core, OC @ 4.9GHz)",gpu:"MSI Ventus 2X RTX 5070",cooler:"Thermalright Phantom Spirit 120 SE",mobo:"X570 ATX Motherboard",ram:"32GB Corsair Vengeance RGB DDR4 3600MHz",storage:"1TB Samsung 980 Pro NVMe SSD",psu:"650W EVGA Power Supply",pcCase:"NZXT H510 with RGB & ARGB Fans",games:["1440p Ultra","DLSS Frame Gen","Warzone","Fortnite"],price:1850,image:""},
+      {id:4,tier:"ultra",tierLabel:"1440p High-Refresh Enthusiast",cpu:"AMD Ryzen 5 5600X3D (6-Core 3D V-Cache)",gpu:"ASUS NVIDIA GeForce RTX 4070 12GB",cooler:"NZXT 280mm LCD Liquid Cooler",mobo:"NZXT B550 Motherboard",ram:"16GB Crucial Ballistix Max DDR4 4400MHz",storage:"Solidigm 1TB NVMe PCIe 4.0 SSD",psu:"Seasonic 625W 80+ Gold Power Supply",pcCase:"NZXT H510 Case with 8 NZXT Fans",games:["1440p High-FPS","3D V-Cache","Valorant","Apex"],price:1500,image:"images/1500.jpg"},
+      {id:5,tier:"ultra",tierLabel:"Custom Wall-Mounted Showcase",cpu:"Intel Core i9-10850K (10-Core, OC @ 5.2GHz)",gpu:"Sapphire Toxic RX 6900 XT 16GB (Liquid Cooled)",cooler:"Noctua NH-U12A Dual-Fan Cooler",mobo:"Z490 ATX Motherboard",ram:"32GB DDR4 3600MHz",storage:"2TB NVMe SSD",psu:"750W Power Supply",pcCase:"Open-Frame Wall-Mounted Case w/ RGB Fans",games:["1440p Ultra","Wall-Mount Art","4K Gaming","Streaming"],price:1300,image:"images/1300.png"},
+      {id:6,tier:"ultra",tierLabel:"1440p White Fishtank Build",cpu:"AMD Ryzen 7 3800X (8-Core / 16-Thread)",gpu:"NVIDIA RTX 3070 Ti Founders Edition",cooler:"NZXT 240mm Liquid Cooler",mobo:"B450 Motherboard",ram:"24GB DDR4 2666MHz (Dual-Channel 2x8 + 2x4)",storage:"1TB NVMe SSD",psu:"750W Power Supply",pcCase:"White Panoramic Fishtank Case w/ RGB Fans",games:["1440p High","White Fishtank","Call of Duty","GTA V"],price:1025,image:""},
+      {id:7,tier:"mid",tierLabel:"Workstation & 1080p/1440p Gaming",cpu:"Intel Core i7-7820X (8-Core / 16-Thread)",gpu:"Gigabyte AORUS Extreme GTX 1080 Ti 11GB",cooler:"NZXT 280mm Liquid Cooler",mobo:"ASUS Deluxe X299 Motherboard",ram:"32GB DDR4 3200MHz (Quad-Channel)",storage:"1TB NVMe SSD",psu:"600W Thermaltake Power Supply",pcCase:"Phanteks Eclipse P500A Black Case",games:["1440p Gaming","11GB VRAM","Workstation","Editing"],price:750,image:"images/750.jpg"},
+      {id:8,tier:"mid",tierLabel:"1080p/1440p White ARGB Build",cpu:"AMD Ryzen 7 2700X (8-Core / 16-Thread)",gpu:"Gigabyte AORUS GTX 1080 Ti 11GB",cooler:"Montech HyperFlow Silent 240mm AIO",mobo:"MSI B550-A Pro Motherboard",ram:"32GB DDR4 2400MHz",storage:"Micron 2450 1TB Gen 4 NVMe SSD",psu:"Kylintech 700W Power Supply",pcCase:"CyberPowerPC Aventus 360V White Case",games:["1080p Ultra","1440p Gaming","11GB VRAM","Windows 11"],price:750,image:""},
+      {id:9,tier:"mid",tierLabel:"1080p Mainstream Gaming",cpu:"AMD Ryzen 5 3600 (6-Core / 12-Thread)",gpu:"ASUS ROG Strix RTX 3060 12GB",cooler:"AMD Wraith Stealth Cooler",mobo:"B450 Motherboard",ram:"16GB Corsair Vengeance RGB DDR4 3200MHz",storage:"500GB NVMe SSD",psu:"500W Power Supply",pcCase:"White Gaming Case with RGB Fans",games:["1080p Ultra","Ray Tracing","Fortnite","Warzone"],price:700,image:""},
+      {id:11,tier:"mid",tierLabel:"1080p/1440p ROG Strix Build",cpu:"AMD Ryzen 7 2700X (8-Core / 16-Thread)",gpu:"AMD Radeon RX 5700 XT 8GB",cooler:"AMD Wraith Prism RGB Cooler",mobo:"B350 Motherboard",ram:"16GB G.Skill DDR4 2400MHz",storage:"500GB SSD",psu:"600W Power Supply",pcCase:"ASUS ROG Strix Prebuilt Case",games:["1080p Ultra","1440p Gaming","8-Core CPU","Windows 11"],price:650,image:""},
+      {id:12,tier:"mid",tierLabel:"1080p White Fishtank",cpu:"Intel Core i5-9400 (6-Core)",gpu:"Sapphire Pulse AMD Radeon RX 6600 8GB",cooler:"Intel Stock Cooler",mobo:"B365M Motherboard",ram:"16GB DDR4 2666MHz",storage:"500GB Western Digital SSD",psu:"450W Corsair Power Supply",pcCase:"White Panoramic Fishtank Case",games:["1080p High","White Fishtank","Apex Legends","CS2"],price:625,image:""},
+      {id:13,tier:"mid",tierLabel:"Alienware Triad Collector Rig",cpu:"Intel Core i7-5960X (8-Core, OC @ 4.2GHz)",gpu:"AMD Radeon RX Vega 64 8GB",cooler:"Alienware 120mm Liquid Cooler",mobo:"Alienware X99 Motherboard",ram:"16GB Corsair Vengeance DDR4 2666MHz (Quad-Ch)",storage:"500GB SATA SSD",psu:"850W Factory Power Supply",pcCase:"Alienware Area-51 Triad Chassis",games:["Iconic Triad","8-Core HEDT","1080p Gaming","Collector"],price:575,image:"images/575.jpg"},
+      {id:14,tier:"mid",tierLabel:"1080p Liquid-Cooled Gaming",cpu:"Intel Core i7-7700K (4-Core, OC @ 4.9GHz)",gpu:"MSI Duke GTX 1070 Ti 8GB",cooler:"Asetek 120mm AIO Liquid Cooler",mobo:"ASUS Prime Z270-K Motherboard",ram:"16GB Corsair Dominator DDR4 2666MHz",storage:"500GB NVMe SSD",psu:"Corsair 600W Power Supply",pcCase:"Thermaltake Versa N21 Snow Case",games:["1080p High","Liquid Cooled","Fortnite","GTA V"],price:550,image:""},
+      {id:16,tier:"starter",tierLabel:"Black Fishtank Starter Rig",cpu:"AMD Ryzen 5 2600 (6-Core / 12-Thread)",gpu:"NVIDIA GeForce GTX 1660 Super 6GB",cooler:"AMD Wraith Stealth Cooler",mobo:"A320 Motherboard",ram:"12GB DDR4 2400MHz",storage:"360GB SSD + 1TB Hard Drive",psu:"500W Power Supply",pcCase:"Black Panoramic Fishtank w/ ARGB Fans",games:["1080p Esports","Black Fishtank","Rocket League","Minecraft"],price:500,image:""},
+      {id:17,tier:"starter",tierLabel:"Esports Liquid-Cooled Build",cpu:"Intel Core i7-4930K (6-Core / 12-Thread)",gpu:"NVIDIA GTX 980 Founders Edition 4GB",cooler:"Intel 120mm Liquid Cooler",mobo:"X79 Motherboard",ram:"12GB DDR3 1333MHz (Quad-Channel)",storage:"240GB SSD + 1TB Hard Drive",psu:"650W Corsair Power Supply",pcCase:"DeepCool Case w/ Custom Glass Side Panel",games:["1080p Esports","Liquid Cooled","Valorant","CS2"],price:450,image:""},
+      {id:18,tier:"starter",tierLabel:"1080p Budget Esports PC",cpu:"Intel Core i5-6500 (4-Core)",gpu:"AMD Radeon R9 Nano 4GB HBM",cooler:"Intel Stock Cooler",mobo:"H110 Motherboard",ram:"12GB DDR4 2400MHz",storage:"250GB SSD + 1TB Hard Drive",psu:"500W Power Supply",pcCase:"Compact Entry Case",games:["1080p Esports","Roblox","Minecraft","Fortnite"],price:400,image:""},
+      {id:19,tier:"starter",tierLabel:"Dual Liquid-Cooled Budget Rig",cpu:"Intel Xeon X5675 (6-Core, OC @ 4.2GHz)",gpu:"Liquid-Cooled AMD Radeon R9 290 4GB",cooler:"Corsair 120mm Liquid Cooler",mobo:"ASUS X58 P6T Motherboard",ram:"12GB DDR3 1600MHz",storage:"128GB SSD + 500GB Hard Drive",psu:"Corsair 650W Power Supply",pcCase:"Corsair Crystal 570X RGB Case",games:["Dual Liquid","Corsair 570X","Esports","Budget Rig"],price:325,image:"images/325.jpg"},
+      {id:20,tier:"starter",tierLabel:"Windows 11 Home / School / Light Gaming",cpu:"Intel Core i5-8400T (6-Core)",gpu:"Sapphire AMD Radeon RX 6400 4GB",cooler:"Intel Stock Cooler",mobo:"H310 Motherboard",ram:"8GB DDR4 2666MHz (2x4GB Dual-Channel)",storage:"128GB SSD + 500GB SSHD",psu:"300W Power Supply",pcCase:"Compact Case with Blue Fans",games:["Windows 11","School / Office","Roblox","Sims 4"],price:315,image:""},
+      {id:21,tier:"starter",tierLabel:"Entry Builder / BYO Storage Rig",cpu:"Intel Core i5-4690 (4-Core)",gpu:"MSI AMD Radeon RX 560 4GB",cooler:"Intel Stock Cooler",mobo:"H81M Motherboard",ram:"8GB DDR3 1600MHz",storage:"No Storage Included (Bring Your Own Drive / Optional Add-On)",psu:"300W Power Supply",pcCase:"TGD Gamer mATX Case with Green Fans",games:["Starter PC","BYO Storage","Minecraft","Valorant"],price:250,image:""}
+    ];
 
-    const grid = document.getElementById("inventoryGrid");
-    const filterTabs = document.getElementById("filterTabs");
-    const searchInput = document.getElementById("searchInput");
-    const sortSelect = document.getElementById("sortSelect");
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const closeModalBtn = document.getElementById("closeModal");
-    const inquiryForm = document.getElementById("inquiryForm");
-    const customOrderForm = document.getElementById("customOrderForm");
+    const soldSystems = [
+      {id:101,tierLabel:"1080p Compact Predator Build",cpu:"Intel Core i5-11400F (6-Core / 12-Thread)",gpu:"MSI Ventus 3X RTX 3060 12GB",cooler:"Acer Predator Stock Cooler",mobo:"Acer OEM Motherboard",ram:"16GB DDR4 3200MHz",storage:"512GB NVMe SSD",psu:"Acer 500W Power Supply",pcCase:"Acer Predator Orion Chassis",games:["1080p High","DLSS","Compact Tower","Windows 11"],price:675,image:"images/675.png"},
+      {id:102,tierLabel:"8-Core Value Gaming PC",cpu:"Intel Xeon E5-1660 v3 (8-Core, OC @ 4.3GHz)",gpu:"MSI Duke GTX 1080 8GB",cooler:"Cooler Master Hyper 212 Black Edition",mobo:"ASUS X99-E HEDT Motherboard",ram:"16GB DDR4 2666MHz (Quad-Channel)",storage:"Samsung 970 EVO+ 500GB NVMe SSD",psu:"Thermaltake 600W Power Supply",pcCase:"AZZA Fighter ATX RGB Case",games:["1080p High","8-Core / 16-Thread","Spider-Man 2","Horizon"],price:525,image:"images/525.jpg"}
+    ];
 
-    let activeTier = "all";
-    let searchQuery = "";
-    let sortMode = "id-asc";
-    let selectedSystem = null;
+    const grid = document.getElementById("inventoryGrid"), soldGrid = document.getElementById("soldGrid");
+    const filterTabs = document.getElementById("filterTabs"), searchInput = document.getElementById("searchInput"), sortSelect = document.getElementById("sortSelect");
+    const modalBackdrop = document.getElementById("modalBackdrop"), closeModalBtn = document.getElementById("closeModal");
+    const inquiryForm = document.getElementById("inquiryForm"), customOrderForm = document.getElementById("customOrderForm");
+    let activeTier = "all", searchQuery = "", sortMode = "id-asc", selectedSystem = null, selectedIsSold = false;
 
-    // Multi-Page Navigation
+    function updateCounters() {
+      document.getElementById("navInStockBtn").textContent = `In-Stock PCs (${systems.length})`;
+      document.getElementById("filterAllBtn").textContent = `All Builds (${systems.length})`;
+      document.getElementById("statInStockCount").textContent = systems.length;
+      document.getElementById("navSoldBtn").textContent = `Previously Sold (${soldSystems.length})`;
+      document.getElementById("statSoldCount").textContent = soldSystems.length;
+    }
+
     function switchPage(pageName) {
       document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
-      const targetPage = document.getElementById("page-" + pageName);
-      const targetBtn = document.querySelector(`.nav-pill[data-page="${pageName}"]`);
+      const targetPage = document.getElementById("page-" + pageName), targetBtn = document.querySelector(`.nav-pill[data-page="${pageName}"]`);
       if (targetPage) targetPage.classList.add("active");
       if (targetBtn) targetBtn.classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.getElementById("pageNav").addEventListener("click", (e) => {
-      const btn = e.target.closest(".nav-pill");
-      if (btn) switchPage(btn.dataset.page);
-    });
-
+    document.getElementById("pageNav").addEventListener("click", (e) => { const btn = e.target.closest(".nav-pill"); if (btn) switchPage(btn.dataset.page); });
     document.querySelector(".brand").addEventListener("click", () => switchPage("inventory"));
 
-    function renderCards() {
-      const filtered = systems.filter(sys => {
-        const matchesTier = activeTier === "all" || sys.tier === activeTier;
-        const blob = `${sys.cpu} ${sys.gpu} ${sys.ram} ${sys.pcCase} #${sys.id}`.toLowerCase();
-        return matchesTier && blob.includes(searchQuery.toLowerCase());
-      });
-
-      filtered.sort((a, b) => {
-        if (sortMode === "price-desc") return b.price - a.price || a.id - b.id;
-        if (sortMode === "price-asc") return a.price - b.price || a.id - b.id;
-        return a.id - b.id;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:2rem;">No builds match your search. Try clearing the filter.</p>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(sys => `
+    function buildCardHTML(sys, isSold) {
+      return `
         <article class="card">
-          <div class="photo-slot" data-open="${sys.id}">
-            ${sys.image
-              ? `<img src="${sys.image}" alt="Build #${sys.id} - ${sys.cpu}" />`
-              : `<div class="cam-icon">&#128247;</div><span>Build #${sys.id} Photos Coming Soon</span>`
-            }
+          <div class="photo-slot" data-open="${sys.id}" data-sold="${isSold ? 1 : 0}">
+            ${sys.image ? `<img src="${sys.image}" alt="${sys.cpu} + ${sys.gpu}" />` : `<div class="cam-icon">&#128247;</div><span>${isSold ? "Verified Delivery" : `Build #${sys.id} Photos Coming Soon`}</span>`}
           </div>
           <div class="card-body">
             <div>
               <div class="card-top">
-                <span class="sys-id">Build #${sys.id}</span>
+                ${isSold ? `<span class="sold-badge">SOLD &bull; WINDSOR-ESSEX</span>` : `<span class="sys-id">Build #${sys.id}</span>`}
                 <span class="tier-tag">${sys.tierLabel}</span>
               </div>
               <h3>${sys.cpu}</h3>
               <div class="gpu-highlight">${sys.gpu}</div>
-              <div class="tag-row">
-                ${sys.games.map(g => `<span class="game-tag">${g}</span>`).join("")}
-              </div>
+              <div class="tag-row">${sys.games.map(g => `<span class="game-tag">${g}</span>`).join("")}</div>
               <ul class="spec-list">
                 <li><span>Memory</span><span>${sys.ram}</span></li>
                 <li><span>Storage</span><span>${sys.storage}</span></li>
@@ -1164,94 +295,72 @@
               </ul>
             </div>
             <div class="card-footer">
-              <div class="price">$${sys.price.toLocaleString()} <small>CAD</small></div>
+              <div class="price">${isSold ? `<span style="font-size:.95rem;color:var(--success)">Delivered</span>` : `$${sys.price.toLocaleString()} <small>CAD</small>`}</div>
               <div class="btn-group">
-                <button type="button" class="btn btn-secondary" data-open="${sys.id}">Specs</button>
-                <button type="button" class="btn btn-primary" data-open="${sys.id}">Inquire</button>
+                <button type="button" class="btn btn-secondary" data-open="${sys.id}" data-sold="${isSold ? 1 : 0}">Specs</button>
+                <button type="button" class="btn btn-primary" data-open="${sys.id}" data-sold="${isSold ? 1 : 0}">${isSold ? "Build Similar" : "Inquire"}</button>
               </div>
             </div>
           </div>
-        </article>
-      `).join("");
+        </article>`;
     }
 
-    function openModal(id) {
-      selectedSystem = systems.find(s => s.id === Number(id));
-      if (!selectedSystem) return;
+    function renderCards() {
+      const filtered = systems.filter(sys => (activeTier === "all" || sys.tier === activeTier) && `${sys.cpu} ${sys.gpu} ${sys.ram} ${sys.pcCase} #${sys.id}`.toLowerCase().includes(searchQuery.toLowerCase()));
+      filtered.sort((a, b) => sortMode === "price-desc" ? (b.price - a.price || a.id - b.id) : sortMode === "price-asc" ? (a.price - b.price || a.id - b.id) : (a.id - b.id));
+      grid.innerHTML = filtered.length ? filtered.map(sys => buildCardHTML(sys, false)).join("") : `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:2rem">No builds match your search. Try clearing the filter.</p>`;
+    }
 
-      document.getElementById("modalSysId").textContent = `Build #${selectedSystem.id} • ${selectedSystem.tierLabel}`;
+    function renderSoldCards() { soldGrid.innerHTML = soldSystems.map(sys => buildCardHTML(sys, true)).join(""); }
+
+    function openModal(id, isSold) {
+      selectedIsSold = isSold;
+      selectedSystem = (isSold ? soldSystems : systems).find(s => s.id === Number(id));
+      if (!selectedSystem) return;
+      document.getElementById("modalSysId").textContent = isSold ? `SOLD BUILD • ${selectedSystem.tierLabel}` : `Build #${selectedSystem.id} • ${selectedSystem.tierLabel}`;
       document.getElementById("modalTitle").textContent = `${selectedSystem.cpu} + ${selectedSystem.gpu}`;
-      document.getElementById("modalPrice").textContent = `$${selectedSystem.price.toLocaleString()} CAD`;
-      document.getElementById("modalSpecs").innerHTML = `
-        <p><strong>Processor:</strong> ${selectedSystem.cpu}</p>
-        <p><strong>Graphics Card:</strong> ${selectedSystem.gpu}</p>
-        <p><strong>CPU Cooler:</strong> ${selectedSystem.cooler}</p>
-        <p><strong>Motherboard:</strong> ${selectedSystem.mobo}</p>
-        <p><strong>Memory:</strong> ${selectedSystem.ram}</p>
-        <p><strong>Storage:</strong> ${selectedSystem.storage}</p>
-        <p><strong>Power Supply:</strong> ${selectedSystem.psu}</p>
-        <p style="margin-bottom:0;"><strong>Case &amp; Fans:</strong> ${selectedSystem.pcCase}</p>
-      `;
-      document.getElementById("buyerMsg").value = `Hi! I'm interested in Build #${selectedSystem.id} (${selectedSystem.cpu} + ${selectedSystem.gpu}) listed at $${selectedSystem.price.toLocaleString()} CAD.`;
+      document.getElementById("modalPrice").textContent = isSold ? "Previously Sold (Request Similar Build)" : `$${selectedSystem.price.toLocaleString()} CAD`;
+      document.getElementById("modalSpecs").innerHTML = `<p><strong>Processor:</strong> ${selectedSystem.cpu}</p><p><strong>Graphics Card:</strong> ${selectedSystem.gpu}</p><p><strong>CPU Cooler:</strong> ${selectedSystem.cooler}</p><p><strong>Motherboard:</strong> ${selectedSystem.mobo}</p><p><strong>Memory:</strong> ${selectedSystem.ram}</p><p><strong>Storage:</strong> ${selectedSystem.storage}</p><p><strong>Power Supply:</strong> ${selectedSystem.psu}</p><p style="margin-bottom:0"><strong>Case &amp; Fans:</strong> ${selectedSystem.pcCase}</p>`;
+      document.getElementById("buyerMsg").value = isSold
+        ? `Hi! I saw your previously sold ${selectedSystem.cpu} + ${selectedSystem.gpu} build. Can you quote something similar?`
+        : `Hi! I'm interested in Build #${selectedSystem.id} (${selectedSystem.cpu} + ${selectedSystem.gpu}) listed at $${selectedSystem.price.toLocaleString()} CAD.`;
       modalBackdrop.classList.add("open");
     }
 
-    grid.addEventListener("click", (e) => {
-      const trigger = e.target.closest("[data-open]");
-      if (trigger) openModal(trigger.dataset.open);
-    });
-
+    [grid, soldGrid].forEach(el => el.addEventListener("click", (e) => { const t = e.target.closest("[data-open]"); if (t) openModal(t.dataset.open, t.dataset.sold === "1"); }));
     closeModalBtn.addEventListener("click", () => modalBackdrop.classList.remove("open"));
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
-    });
+    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
+    filterTabs.addEventListener("click", (e) => { const btn = e.target.closest(".filter-btn"); if (!btn) return; document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); activeTier = btn.dataset.tier; renderCards(); });
+    searchInput.addEventListener("input", (e) => { searchQuery = e.target.value; renderCards(); });
+    sortSelect.addEventListener("change", (e) => { sortMode = e.target.value; renderCards(); });
 
-    filterTabs.addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-btn");
-      if (!btn) return;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeTier = btn.dataset.tier;
-      renderCards();
-    });
-
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderCards();
-    });
-
-    sortSelect.addEventListener("change", (e) => {
-      sortMode = e.target.value;
-      renderCards();
-    });
-
-    function launchSms(bodyText) {
-      const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? "&" : "?";
-      window.location.href = `sms:${SHOP_PHONE}${sep}body=${encodeURIComponent(bodyText)}`;
-    }
+    function launchSms(bodyText) { const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? "&" : "?"; window.location.href = `sms:${SHOP_PHONE}${sep}body=${encodeURIComponent(bodyText)}`; }
 
     inquiryForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("buyerName").value.trim();
-      const phone = document.getElementById("buyerPhone").value.trim();
-      const msg = document.getElementById("buyerMsg").value.trim();
-      const smsBody = `Canadian Ultimate PC Inquiry\nName: ${name}\nCallback: ${phone}\nBuild #${selectedSystem.id} ($${selectedSystem.price.toLocaleString()} CAD): ${selectedSystem.cpu} + ${selectedSystem.gpu}\nNote: ${msg}`;
+      const name = document.getElementById("buyerName").value.trim(), phone = document.getElementById("buyerPhone").value.trim(), msg = document.getElementById("buyerMsg").value.trim();
+      const label = selectedIsSold ? `Similar Build Request (${selectedSystem.cpu} + ${selectedSystem.gpu})` : `Build #${selectedSystem.id} ($${selectedSystem.price.toLocaleString()} CAD): ${selectedSystem.cpu} + ${selectedSystem.gpu}`;
       modalBackdrop.classList.remove("open");
-      launchSms(smsBody);
+      launchSms(`Canadian Ultimate PC Inquiry
+Name: ${name}
+Callback: ${phone}
+${label}
+Note: ${msg}`);
     });
 
     customOrderForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const budget = document.getElementById("custBudget").value;
-      const details = document.getElementById("custDetails").value.trim();
-      const smsBody = `Canadian Ultimate PC Custom Quote\nName: ${name}\nCallback: ${phone}\nBudget: ${budget}\nSpecs/Games: ${details}`;
-      launchSms(smsBody);
+      const name = document.getElementById("custName").value.trim(), phone = document.getElementById("custPhone").value.trim(), budget = document.getElementById("custBudget").value, details = document.getElementById("custDetails").value.trim();
+      launchSms(`Canadian Ultimate PC Custom Quote
+Name: ${name}
+Callback: ${phone}
+Budget: ${budget}
+Specs/Games: ${details}`);
     });
 
+    updateCounters();
     renderCards();
+    renderSoldCards();
   </script>
 </body>
 </html>
-<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="69a724be-a9be-490b-aea8-31a77e054e80" data-app-host="app.netlify.com" data-account-tier="free"></script>
