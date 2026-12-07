@@ -109,8 +109,8 @@
         <div class="brand-text"><h1>Canadian <span>Ultimate PC</span></h1><p>The Passionate Builders</p></div>
       </div>
       <nav class="page-nav" id="pageNav">
-        <button type="button" class="nav-pill active" data-page="inventory" id="navInStockBtn">In-Stock PCs (21)</button>
-        <button type="button" class="nav-pill" data-page="sold" id="navSoldBtn">Previously Sold (2)</button>
+        <button type="button" class="nav-pill active" data-page="inventory" id="navInStockBtn">In-Stock PCs (20)</button>
+        <button type="button" class="nav-pill" data-page="sold" id="navSoldBtn">Previously Sold (3)</button>
         <button type="button" class="nav-pill" data-page="standards">Our Standards</button>
         <button type="button" class="nav-pill" data-page="custom">Custom Orders</button>
       </nav>
@@ -121,14 +121,14 @@
     <div class="inventory-banner">
       <div><h2>In-Stock Gaming &amp; Workstation PCs</h2><p>Every system is built, thermally stress-tested, and ready for live in-person demo in Windsor-Essex.</p></div>
       <div class="stats-strip">
-        <div class="stat-box"><strong id="statInStockCount">21</strong><span>Builds Ready</span></div>
+        <div class="stat-box"><strong id="statInStockCount">20</strong><span>Builds Ready</span></div>
         <div class="stat-box"><strong>$250 – $3,950</strong><span>CAD Range</span></div>
         <div class="stat-box"><strong>Windsor, ON</strong><span>Local Pickup</span></div>
       </div>
     </div>
     <div class="controls">
       <div class="filter-tabs" id="filterTabs">
-        <button type="button" class="filter-btn active" data-tier="all" id="filterAllBtn">All Builds (21)</button>
+        <button type="button" class="filter-btn active" data-tier="all" id="filterAllBtn">All Builds (20)</button>
         <button type="button" class="filter-btn" data-tier="ultra">1440p / 4K Flagship</button>
         <button type="button" class="filter-btn" data-tier="mid">1080p High / 1440p</button>
         <button type="button" class="filter-btn" data-tier="starter">Budget &amp; Esports</button>
@@ -149,7 +149,7 @@
     <div class="inventory-banner">
       <div><h2>Previously Sold Computers</h2><p>Custom gaming and workstation builds recently stress-tested, demonstrated, and delivered across Windsor-Essex.</p></div>
       <div class="stats-strip">
-        <div class="stat-box"><strong id="statSoldCount">2</strong><span>Systems Delivered</span></div>
+        <div class="stat-box"><strong id="statSoldCount">3</strong><span>Systems Delivered</span></div>
         <div class="stat-box"><strong>100%</strong><span>Live Demo Verified</span></div>
       </div>
     </div>
@@ -220,11 +220,10 @@
   <script>
     const SHOP_PHONE = "+15198170957";
     const systems = [
-      {id:1,tier:"ultra",tierLabel:"4K Flagship Showcase",cpu:"Intel Core i9-13900K",gpu:"Liquid-Cooled NVIDIA GeForce RTX 5080",cooler:"Lian Li 360mm AIO",mobo:"Z790 Motherboard",ram:"64GB DDR5",storage:"2TB NVMe SSD",pcCase:"Premium Showcase Case",price:3950,games:["4K Gaming","Creator","AI"],image:"images/build1.jpg"},
+      {id:1,tier:"ultra",tierLabel:"4K Flagship Showcase",cpu:"Intel Core i9-13900K",gpu:"Liquid-Cooled NVIDIA GeForce RTX 5080",cooler:"Lian Li 360mm AIO",mobo:"Z790 Motherboard",ram:"64GB DDR5",storage:"2TB NVMe SSD",pcCase:"Premium Showcase Case",price:3950,games:["4K Gaming","Creator","AI"]},
       {id:2,tier:"ultra",tierLabel:"1440p Ultra / 4K Enthusiast",cpu:"Intel Core i7-13700F",gpu:"AMD Radeon RX 9070 XT 16GB",cooler:"360mm White Liquid Cooler",mobo:"Z690 Motherboard",ram:"32GB DDR5",storage:"2TB NVMe SSD",pcCase:"Fishtank Case",price:2450,games:["Warzone","Cyberpunk","Forza"]},
       {id:3,tier:"ultra",tierLabel:"1440p Ultra / 4K Flagship",cpu:"AMD Ryzen 7 5800X",gpu:"MSI RTX 5070",cooler:"Thermalright 120 SE",mobo:"X570 Motherboard",ram:"32GB DDR4",storage:"2TB NVMe SSD",pcCase:"High-Airflow Case",price:2100,games:["1440p Ultra","4K","Creators"]},
       {id:4,tier:"ultra",tierLabel:"1440p High-Refresh Enthusiast",cpu:"AMD Ryzen 5 5600X3D",gpu:"ASUS RTX 4070 12GB",cooler:"NZXT 280mm LCD AIO",mobo:"B550 Motherboard",ram:"32GB DDR4",storage:"1TB NVMe",pcCase:"Premium RGB Case",price:1750,games:["Fortnite","Warzone","Valorant"]},
-      {id:5,tier:"ultra",tierLabel:"Custom Wall-Mounted Showcase",cpu:"Intel Core i9-10850K",gpu:"Sapphire Toxic RX 6900 XT",cooler:"Noctua NH-U12A",mobo:"Z490 Motherboard",ram:"32GB DDR4",storage:"2TB NVMe",pcCase:"Wall-Mounted Case",price:2200,games:["Quad HD","VR","Creators"]},
       {id:6,tier:"ultra",tierLabel:"1440p White Fishtank Build",cpu:"AMD Ryzen 7 3800X",gpu:"NVIDIA RTX 3070 Ti",cooler:"240mm NZXT AIO",mobo:"B450 Motherboard",ram:"32GB DDR4",storage:"1TB NVMe",pcCase:"White Fishtank",price:1500,games:["1440p Gaming","VR","Streaming"]},
       {id:7,tier:"mid",tierLabel:"Workstation & Gaming",cpu:"Intel Core i7-7820X",gpu:"GTX 1080 Ti 11GB",cooler:"280mm AIO",mobo:"X299 Motherboard",ram:"32GB DDR4",storage:"1TB NVMe + 2TB HDD",pcCase:"Workstation Case",price:1200,games:["Editing","1080p","1440p"]},
       {id:8,tier:"mid",tierLabel:"1080p / 1440p White ARGB",cpu:"AMD Ryzen 7 2700X",gpu:"AORUS GTX 1080 Ti",cooler:"240mm AIO",mobo:"X470 Motherboard",ram:"32GB DDR4",storage:"512GB NVMe + 1TB HDD",pcCase:"White ARGB Case",price:900,games:["Fortnite","Warzone","GTA V"]},
@@ -242,6 +241,7 @@
     ];
 
     const soldSystems = [
+      {id:5,tierLabel:"Custom Wall-Mounted Showcase",cpu:"Intel Core i9-10850K",gpu:"Sapphire Toxic RX 6900 XT",cooler:"Noctua NH-U12A",mobo:"Z490 Motherboard",ram:"32GB DDR4",storage:"2TB NVMe",pcCase:"Wall-Mounted Case",price:2200,games:["Quad HD","VR","Creators"]},
       {id:101,tierLabel:"1080p Compact Predator Build",cpu:"Intel Core i5-11400F",gpu:"RTX 3060 12GB",cooler:"Acer Predator Stock Cooler",mobo:"Acer OEM",ram:"16GB DDR4",storage:"1TB NVMe",pcCase:"Acer Predator Compact",price:850,games:["Fortnite","Warzone","Valorant"]},
       {id:102,tierLabel:"8-Core Value Gaming PC",cpu:"Intel Xeon E5-1660 v3",gpu:"GTX 1080 8GB",cooler:"Hyper 212 Black",mobo:"ASUS X99-E",ram:"32GB DDR4",storage:"512GB SSD",pcCase:"Custom RGB Case",price:700,games:["1080p Gaming","Streaming","Workstation"]}
     ];
@@ -314,7 +314,9 @@
     });
 
     customOrderForm.addEventListener("submit", (e) => {
-      e.preventPresent();
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim(), phone = document.getElementById("custPhone").value.trim(), budget = document.getElementById("custBudget").value, details = document.getElementById("custDetails").value.trim();
+      launchSms(`Canadian Ultimate PC Custom Quote\nName: ${name}\nCallback: ${phone}\nBudget: ${budget}\nSpecs/Games: ${details}`);
     });
 
     updateCounters();
