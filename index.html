@@ -1,327 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Canadian Ultimate PC | The Passionate Builders — Windsor-Essex, ON</title>
-  <style>
-    :root {
-      --bg:#111319;--surface:#1b1f2a;--surface-hover:#222736;--border:#2c3244;
-      --crimson:#ff4d26;--amber:#f58a1f;--gold:#f5d68a;--text:#f8fafc;--text-muted:#9ca3af;--success:#10b981;
-    }
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background-color:var(--bg);background-image:radial-gradient(circle at 15% 10%,rgba(255,77,38,.08),transparent 30%),radial-gradient(circle at 85% 20%,rgba(245,138,31,.06),transparent 35%);color:var(--text);min-height:100vh}
-    .top-bar{background:linear-gradient(90deg,#1a1214,#261612,#1a1214);border-bottom:1px solid rgba(255,77,38,.3);padding:.45rem 1rem;text-align:center;font-size:.82rem;color:var(--gold);font-weight:600}
-    .top-bar a{color:#fff;text-decoration:underline;font-weight:700}
-    header{background:rgba(17,19,25,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:.95rem 1.5rem;position:sticky;top:0;z-index:50}
-    .nav-container{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-    .brand{display:flex;align-items:center;gap:.85rem;cursor:pointer}
-    .brand-badge{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--crimson),var(--amber));display:grid;place-items:center;font-weight:900;font-size:1.05rem;color:#fff}
-    .brand-text h1{font-size:1.25rem;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;line-height:1.1}
-    .brand-text h1 span{color:var(--crimson)}
-    .brand-text p{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:.15rem}
-    .page-nav{display:flex;gap:.5rem;flex-wrap:wrap}
-    .nav-pill{background:var(--surface);border:1px solid var(--border);color:var(--text-muted);padding:.55rem 1.05rem;border-radius:999px;font-size:.86rem;font-weight:700;cursor:pointer;transition:.15s}
-    .nav-pill:hover{border-color:var(--amber);color:#fff}
-    .nav-pill.active{background:linear-gradient(135deg,var(--crimson),var(--amber));border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(255,77,38,.35)}
-    .page-view{display:none;max-width:1280px;width:100%;margin:0 auto;padding:1.75rem 1.5rem 3.5rem;flex:1}
-    .page-view.active{display:block}
-    .inventory-banner{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1.25rem;flex-wrap:wrap}
-    .inventory-banner h2{font-size:1.45rem;font-weight:800}
-    .inventory-banner p{color:var(--text-muted);font-size:.9rem}
-    .stats-strip{display:flex;gap:1.25rem;flex-wrap:wrap}
-    .stat-box{background:var(--bg);border:1px solid var(--border);padding:.55rem .95rem;border-radius:10px;text-align:center}
-    .stat-box strong{display:block;color:var(--gold);font-size:1.05rem}
-    .stat-box span{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em}
-    .controls{display:flex;flex-wrap:wrap;gap:.85rem;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
-    .filter-tabs{display:flex;gap:.45rem;flex-wrap:wrap}
-    .filter-btn{background:var(--surface);border:1px solid var(--border);color:var(--text-muted);padding:.5rem .9rem;border-radius:8px;cursor:pointer;font-size:.84rem;font-weight:600}
-    .filter-btn.active{background:var(--crimson);border-color:var(--crimson);color:#fff}
-    .search-sort{display:flex;gap:.65rem;flex-wrap:wrap;flex:1;justify-content:flex-end;min-width:240px}
-    input[type="search"],select{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:.55rem .85rem;border-radius:8px;font-size:.88rem}
-    input[type="search"]{min-width:210px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.35rem}
-    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .16s ease,border-color .16s ease}
-    .card:hover{transform:translateY(-3px);border-color:var(--amber)}
-    .photo-slot{height:175px;background:linear-gradient(135deg,#151822,#1f2433);border-bottom:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-muted);font-size:.78rem;position:relative}
-    .photo-slot img{width:100%;height:100%;object-fit:cover;cursor:pointer}
-    .photo-slot .cam-icon{font-size:1.5rem;margin-bottom:.25rem;opacity:.7}
-    .sold-badge{background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.45);color:var(--success);font-size:.74rem;font-weight:800;padding:.2rem .55rem;border-radius:6px;letter-spacing:.04em}
-    #page-sold .photo-slot::after{content:"SOLD";position:absolute;top:10px;right:10px;background:rgba(17,19,25,.9);border:1px solid var(--success);color:var(--success);font-size:.72rem;font-weight:900;padding:.25rem .5rem;border-radius:6px}
-    #page-sold .card:hover{border-color:var(--success)}
-    .card-body{padding:1.2rem;flex:1;display:flex;flex-direction:column;justify-content:space-between}
-    .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem}
-    .sys-id{font-size:.76rem;font-weight:800;color:var(--gold);background:rgba(245,214,138,.12);border:1px solid rgba(245,214,138,.25);padding:.2rem .55rem;border-radius:6px}
-    .tier-tag{font-size:.74rem;color:var(--text-muted);font-weight:600}
-    .card h3{font-size:1.06rem;font-weight:700;margin-bottom:.25rem;color:#fff}
-    .gpu-highlight{font-size:.9rem;font-weight:700;color:var(--amber);margin-bottom:.65rem}
-    .tag-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.85rem}
-    .game-tag{font-size:.7rem;background:var(--bg);border:1px solid var(--border);color:#cbd5e1;padding:.15rem .5rem;border-radius:5px}
-    .spec-list{list-style:none;margin-bottom:1rem;border-top:1px solid var(--border);padding-top:.65rem;font-size:.82rem;color:var(--text-muted)}
-    .spec-list li{display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px dashed rgba(255,255,255,.06);gap:.5rem}
-    .spec-list li span:first-child{color:#cbd5e1;font-weight:600;flex-shrink:0}
-    .spec-list li span:last-child{text-align:right}
-    .card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:.75rem;border-top:1px solid var(--border);gap:.65rem}
-    .price{font-size:1.35rem;font-weight:900;color:#fff}
-    .price small{font-size:.74rem;font-weight:600;color:var(--gold)}
-    .btn-group{display:flex;gap:.45rem}
-    .btn{border:none;border-radius:8px;padding:.55rem .85rem;font-size:.83rem;font-weight:700;cursor:pointer}
-    .btn-secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
-    .btn-primary{background:linear-gradient(135deg,var(--crimson),var(--amber));color:#fff}
-    .section-header{margin-bottom:1.75rem}
-    .section-header h2{font-size:1.85rem;font-weight:900;margin-bottom:.4rem}
-    .section-header p{color:var(--text-muted);max-width:720px}
-    .pillars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-bottom:2rem}
-    .pillar-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.4rem}
-    .pillar-card h3{color:var(--gold);font-size:1.08rem;margin-bottom:.5rem}
-    .pillar-card p{color:var(--text-muted);font-size:.9rem}
-    .checklist-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
-    .checklist-box h3{margin-bottom:1rem;color:#fff}
-    .checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.75rem;list-style:none;font-size:.9rem;color:#cbd5e1}
-    .checklist-grid li::before{content:"✓ ";color:var(--success);font-weight:900}
-    .custom-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.5rem}
-    .custom-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
-    .tier-item{padding:.85rem 0;border-bottom:1px solid var(--border)}
-    .tier-item:last-child{border-bottom:none}
-    .tier-item strong{color:var(--amber);display:block;font-size:.98rem}
-    .tier-item span{color:var(--text-muted);font-size:.85rem}
-    .form-group{margin-bottom:.9rem}
-    .form-group label{display:block;font-size:.82rem;color:var(--text-muted);margin-bottom:.3rem;font-weight:600}
-    .form-group input,.form-group textarea,.form-group select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.65rem .85rem;border-radius:8px;font-size:.9rem}
-    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;place-items:center;padding:1rem;z-index:100}
-    .modal-backdrop.open{display:grid}
-    .modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;max-width:540px;width:100%;padding:1.45rem;position:relative;max-height:92vh;overflow-y:auto}
-    .close-modal{position:absolute;top:.85rem;right:1rem;background:transparent;border:none;color:var(--text-muted);font-size:1.65rem;cursor:pointer}
-    .modal h3{font-size:1.25rem;margin:.45rem 0 .25rem}
-    .modal-price{font-size:1.35rem;font-weight:900;color:var(--gold);margin-bottom:.95rem}
-    .modal-specs{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.95rem;margin-bottom:1.1rem;font-size:.86rem}
-    .modal-specs p{margin-bottom:.4rem}
-    footer{border-top:1px solid var(--border);background:#0d0f14;padding:1.75rem 1.5rem;text-align:center;color:var(--text-muted);font-size:.84rem}
-    footer strong{color:#fff}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canadian Ultimate PC | The Passionate Builders — Windsor-Essex, ON</title>
+<style>
+:root{--bg:#111319;--surface:#1b1f2a;--border:#2c3244;--crimson:#ff4d26;--amber:#f58a1f;--gold:#f5d68a;--text:#f8fafc;--muted:#9ca3af;--success:#10b981}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}.top-bar{text-align:center;background:#261612;padding:.5rem;color:var(--gold);font-size:.85rem}.top-bar a{color:white}header{position:sticky;top:0;background:#111319f2;border-bottom:1px solid var(--border);padding:1rem;z-index:5}.nav-container{max-width:1280px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:.8rem;cursor:pointer}.brand-badge{background:linear-gradient(135deg,var(--crimson),var(--amber));padding:.7rem;border-radius:10px;font-weight:900}.brand h1{font-size:1.2rem}.brand h1 span{color:var(--crimson)}.brand p{font-size:.7rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase}.page-nav,.filter-tabs,.search-sort{display:flex;gap:.5rem;flex-wrap:wrap}.nav-pill,.filter-btn,select,input,textarea,.btn{border-radius:8px;padding:.6rem .85rem}.nav-pill,.filter-btn{cursor:pointer;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-weight:700}.nav-pill.active,.filter-btn.active{background:linear-gradient(135deg,var(--crimson),var(--amber));color:#fff}.page-view{display:none;max-width:1280px;margin:auto;padding:1.75rem 1.5rem 3.5rem}.page-view.active{display:block}.inventory-banner,.pillar-card,.checklist-box,.custom-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-bottom:1.5rem}.inventory-banner{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.inventory-banner p,.section-header p,.pillar-card p,.tier-item span{color:var(--muted)}.stats-strip{display:flex;gap:1rem;flex-wrap:wrap}.stat-box{padding:.5rem .8rem;border:1px solid var(--border);border-radius:9px;text-align:center}.stat-box strong{display:block;color:var(--gold)}.stat-box span{font-size:.7rem;color:var(--muted);text-transform:uppercase}.controls{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:1.4rem 0}.search-sort{flex:1;justify-content:flex-end}input,select,textarea{background:var(--surface);border:1px solid var(--border);color:var(--text)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}.photo-slot{height:175px;background:linear-gradient(135deg,#151822,#1f2433);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--muted);position:relative;cursor:pointer}.photo-slot img{width:100%;height:100%;object-fit:cover}.card-body{padding:1.1rem}.card-top,.card-footer{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.sys-id,.sold-badge{font-size:.75rem;font-weight:bold;padding:.2rem .5rem;border-radius:6px}.sys-id{color:var(--gold);border:1px solid #665b38}.sold-badge{color:var(--success);border:1px solid var(--success)}.tier-tag{font-size:.75rem;color:var(--muted)}.card h3{font-size:1rem;margin:.5rem 0}.gpu-highlight{color:var(--amber);font-weight:bold}.tag-row{display:flex;flex-wrap:wrap;gap:.3rem;margin:.6rem 0}.game-tag{font-size:.7rem;border:1px solid var(--border);padding:.15rem .4rem;border-radius:5px;color:#cbd5e1}.spec-list{list-style:none;border-top:1px solid var(--border);margin:.7rem 0;padding-top:.5rem;font-size:.8rem;color:var(--muted)}.spec-list li{display:flex;justify-content:space-between;gap:.5rem;padding:.2rem 0}.spec-list li span:first-child{color:#cbd5e1;font-weight:bold}.card-footer{border-top:1px solid var(--border);padding-top:.7rem}.price{font-size:1.25rem;font-weight:900}.price small{font-size:.7rem;color:var(--gold)}.btn-group{display:flex;gap:.4rem}.btn{cursor:pointer;border:0;color:white;font-weight:bold}.btn-primary{background:linear-gradient(135deg,var(--crimson),var(--amber))}.btn-secondary{background:var(--bg);border:1px solid var(--border)}.section-header{margin-bottom:1.5rem}.pillars-grid,.custom-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.pillar-card h3{color:var(--gold);margin-bottom:.4rem}.checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem;list-style:none;color:#cbd5e1}.checklist-grid li:before{content:'✓ ';color:var(--success)}.tier-item{padding:.8rem 0;border-bottom:1px solid var(--border)}.tier-item strong{display:block;color:var(--amber)}.form-group{margin-bottom:.8rem}.form-group label{display:block;color:var(--muted);font-size:.82rem;margin-bottom:.3rem}.form-group input,.form-group textarea,.form-group select{width:100%}.modal-backdrop{display:none;position:fixed;inset:0;background:#000d;z-index:10;place-items:center;padding:1rem}.modal-backdrop.open{display:grid}.modal{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;width:min(540px,100%);max-height:92vh;overflow:auto}.close-modal{position:absolute;right:1rem;top:.5rem;background:none;border:0;color:white;font-size:1.8rem;cursor:pointer}.modal-price{color:var(--gold);font-size:1.2rem;font-weight:bold;margin:.5rem 0}.modal-specs{padding:.8rem;background:var(--bg);border-radius:8px;margin:.8rem 0;font-size:.85rem}.modal-specs p{margin:.25rem 0}footer{text-align:center;padding:1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem}footer strong{color:white}
+</style>
 </head>
 <body>
-  <div class="top-bar">Windsor-Essex County, ON &bull; Local Pickup &amp; Live Power-On Demos &bull; Text or Call <a href="tel:+15198170957">519-817-0957</a></div>
-  <header>
-    <div class="nav-container">
-      <div class="brand" data-page-target="inventory">
-        <div class="brand-badge">CUPC</div>
-        <div class="brand-text"><h1>Canadian <span>Ultimate PC</span></h1><p>The Passionate Builders</p></div>
-      </div>
-      <nav class="page-nav" id="pageNav">
-        <button type="button" class="nav-pill active" data-page="inventory" id="navInStockBtn">In-Stock PCs (20)</button>
-        <button type="button" class="nav-pill" data-page="sold" id="navSoldBtn">Previously Sold (3)</button>
-        <button type="button" class="nav-pill" data-page="standards">Our Standards</button>
-        <button type="button" class="nav-pill" data-page="custom">Custom Orders</button>
-      </nav>
-    </div>
-  </header>
-
-  <section class="page-view active" id="page-inventory">
-    <div class="inventory-banner">
-      <div><h2>In-Stock Gaming &amp; Workstation PCs</h2><p>Every system is built, thermally stress-tested, and ready for live in-person demo in Windsor-Essex.</p></div>
-      <div class="stats-strip">
-        <div class="stat-box"><strong id="statInStockCount">20</strong><span>Builds Ready</span></div>
-        <div class="stat-box"><strong>$250 – $3,950</strong><span>CAD Range</span></div>
-        <div class="stat-box"><strong>Windsor, ON</strong><span>Local Pickup</span></div>
-      </div>
-    </div>
-    <div class="controls">
-      <div class="filter-tabs" id="filterTabs">
-        <button type="button" class="filter-btn active" data-tier="all" id="filterAllBtn">All Builds (20)</button>
-        <button type="button" class="filter-btn" data-tier="ultra">1440p / 4K Flagship</button>
-        <button type="button" class="filter-btn" data-tier="mid">1080p High / 1440p</button>
-        <button type="button" class="filter-btn" data-tier="starter">Budget &amp; Esports</button>
-      </div>
-      <div class="search-sort">
-        <input type="search" id="searchInput" placeholder="Search CPU, GPU (e.g. RX 5700 XT, RTX)..." />
-        <select id="sortSelect">
-          <option value="id-asc">Build # (Low to High)</option>
-          <option value="price-desc">Price: High to Low</option>
-          <option value="price-asc">Price: Low to High</option>
-        </select>
-      </div>
-    </div>
-    <main class="grid" id="inventoryGrid"></main>
-  </section>
-
-  <section class="page-view" id="page-sold">
-    <div class="inventory-banner">
-      <div><h2>Previously Sold Computers</h2><p>Custom gaming and workstation builds recently stress-tested, demonstrated, and delivered across Windsor-Essex.</p></div>
-      <div class="stats-strip">
-        <div class="stat-box"><strong id="statSoldCount">3</strong><span>Systems Delivered</span></div>
-        <div class="stat-box"><strong>100%</strong><span>Live Demo Verified</span></div>
-      </div>
-    </div>
-    <main class="grid" id="soldGrid"></main>
-  </section>
-
-  <section class="page-view" id="page-standards">
-    <div class="section-header"><h2>The Canadian Ultimate PC Standard</h2><p>We build computers the way enthusiasts expect them—properly cooled, cleanly wired, and verified under full load before sale.</p></div>
-    <div class="pillars-grid">
-      <div class="pillar-card"><h3>1. Full-Load Thermal Stress Testing</h3><p>Every desktop goes through multi-hour CPU and GPU load testing to verify clock stability, safe temperatures, and quiet operation.</p></div>
-      <div class="pillar-card"><h3>2. Clean, Bloat-Free Windows Setup</h3><p>Systems with storage receive a fresh, updated Windows installation with current chipset and GPU drivers—zero trialware.</p></div>
-      <div class="pillar-card"><h3>3. Live In-Person Power-On Demo</h3><p>Pick up locally in Windsor-Essex and watch your PC boot, run benchmarks, and verify every spec live on screen before payment.</p></div>
-      <div class="pillar-card"><h3>4. Transparent CAD Pricing</h3><p>All prices are listed upfront in Canadian Dollars with zero hidden shop fees. Cash or Interac e-Transfer accepted at pickup.</p></div>
-    </div>
-    <div class="checklist-box">
-      <h3>Pre-Sale Bench Inspection Checklist</h3>
-      <ul class="checklist-grid">
-        <li>Fresh high-performance thermal paste applied</li>
-        <li>BIOS updated &amp; memory XMP/DOCP profiles verified</li>
-        <li>Dual-channel / Quad-channel RAM configuration tested</li>
-        <li>All USB, audio, Ethernet, and GPU display outputs verified</li>
-        <li>Interior dust-free detailing &amp; tidy cable routing</li>
-        <li>Direct phone/text support at 519-817-0957</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="page-view" id="page-custom">
-    <div class="section-header"><h2>Custom PC Builds &amp; Part Sourcing</h2><p>Looking for a specific colour theme, case style, or target frame rate? Tell us your budget in CAD and we will put together a transparent custom quote.</p></div>
-    <div class="custom-layout">
-      <div class="custom-card">
-        <h3 style="margin-bottom:.75rem;color:#fff">Popular Custom Build Tiers (CAD)</h3>
-        <div class="tier-item"><strong>$600 – $950 CAD &bull; 1080p High-FPS &amp; Esports</strong><span>Great for Fortnite, Warzone, Valorant, CS2, and GTA V with clean RGB or fishtank cases.</span></div>
-        <div class="tier-item"><strong>$1,100 – $1,850 CAD &bull; 1440p Ultra &amp; Streaming</strong><span>High-refresh 1440p gaming, liquid cooling options, NVMe storage, and modern RTX/Radeon graphics.</span></div>
-        <div class="tier-item"><strong>$2,200 – $4,000+ CAD &bull; 4K Flagship &amp; Creator</strong><span>Top-tier i7/i9 or Ryzen X3D processors paired with RTX 5070/5080 or RX 9070 XT graphics.</span></div>
-      </div>
-      <div class="custom-card">
-        <h3 style="margin-bottom:.85rem;color:#fff">Request a Custom Build Quote</h3>
-        <form id="customOrderForm">
-          <div class="form-group"><label for="custName">Your Name *</label><input type="text" id="custName" required placeholder="e.g. Jordan" /></div>
-          <div class="form-group"><label for="custPhone">Your Callback Phone Number *</label><input type="tel" id="custPhone" required placeholder="e.g. 519-555-0142" /></div>
-          <div class="form-group"><label for="custBudget">Target Budget (CAD)</label><select id="custBudget"><option>$500 – $800 CAD</option><option>$800 – $1,300 CAD</option><option>$1,300 – $2,000 CAD</option><option>$2,000+ CAD</option></select></div>
-          <div class="form-group"><label for="custDetails">Games / Software / Colour Preferences</label><textarea id="custDetails" rows="3" required placeholder="e.g. All-white fishtank case, 144Hz gaming"></textarea></div>
-          <button type="submit" class="btn btn-primary" style="width:100%;padding:.75rem">Send Custom Quote via Text (519-817-0957)</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <button type="button" class="close-modal" id="closeModal" aria-label="Close">&times;</button>
-      <span class="sys-id" id="modalSysId">Build #1</span>
-      <h3 id="modalTitle">System Title</h3>
-      <div class="modal-price" id="modalPrice">$3,950 CAD</div>
-      <div class="modal-specs" id="modalSpecs"></div>
-      <form id="inquiryForm">
-        <div class="form-group"><label for="buyerName">Your Name *</label><input type="text" id="buyerName" required placeholder="Enter your name" /></div>
-        <div class="form-group"><label for="buyerPhone">Your Callback Phone Number *</label><input type="tel" id="buyerPhone" required placeholder="e.g. 519-555-0199" /></div>
-        <div class="form-group"><label for="buyerMsg">Message / Pickup Question</label><textarea id="buyerMsg" rows="3"></textarea></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;padding:.75rem">Send Text Message Inquiry to 519-817-0957</button>
-      </form>
-    </div>
-  </div>
-
-  <footer><p><strong>Canadian Ultimate PC &mdash; The Passionate Builders</strong> &bull; Windsor-Essex County, Ontario &bull; Direct Line: <strong>519-817-0957</strong></p></footer>
-
-  <script>
-    const SHOP_PHONE = "+15198170957";
-    const systems = [
-      {id:1,tier:"ultra",tierLabel:"4K Flagship Showcase",cpu:"Intel Core i9-13900K",gpu:"Liquid-Cooled NVIDIA GeForce RTX 5080",cooler:"Lian Li 360mm AIO",mobo:"Z790 Motherboard",ram:"64GB DDR5",storage:"2TB NVMe SSD",pcCase:"Premium Showcase Case",price:3950,games:["4K Gaming","Creator","AI"]},
-      {id:2,tier:"ultra",tierLabel:"1440p Ultra / 4K Enthusiast",cpu:"Intel Core i7-13700F",gpu:"AMD Radeon RX 9070 XT 16GB",cooler:"360mm White Liquid Cooler",mobo:"Z690 Motherboard",ram:"32GB DDR5",storage:"2TB NVMe SSD",pcCase:"Fishtank Case",price:2450,games:["Warzone","Cyberpunk","Forza"]},
-      {id:3,tier:"ultra",tierLabel:"1440p Ultra / 4K Flagship",cpu:"AMD Ryzen 7 5800X",gpu:"MSI RTX 5070",cooler:"Thermalright 120 SE",mobo:"X570 Motherboard",ram:"32GB DDR4",storage:"2TB NVMe SSD",pcCase:"High-Airflow Case",price:2100,games:["1440p Ultra","4K","Creators"]},
-      {id:4,tier:"ultra",tierLabel:"1440p High-Refresh Enthusiast",cpu:"AMD Ryzen 5 5600X3D",gpu:"ASUS RTX 4070 12GB",cooler:"NZXT 280mm LCD AIO",mobo:"B550 Motherboard",ram:"32GB DDR4",storage:"1TB NVMe",pcCase:"Premium RGB Case",price:1750,games:["Fortnite","Warzone","Valorant"]},
-      {id:6,tier:"ultra",tierLabel:"1440p White Fishtank Build",cpu:"AMD Ryzen 7 3800X",gpu:"NVIDIA RTX 3070 Ti",cooler:"240mm NZXT AIO",mobo:"B450 Motherboard",ram:"32GB DDR4",storage:"1TB NVMe",pcCase:"White Fishtank",price:1500,games:["1440p Gaming","VR","Streaming"]},
-      {id:7,tier:"mid",tierLabel:"Workstation & Gaming",cpu:"Intel Core i7-7820X",gpu:"GTX 1080 Ti 11GB",cooler:"280mm AIO",mobo:"X299 Motherboard",ram:"32GB DDR4",storage:"1TB NVMe + 2TB HDD",pcCase:"Workstation Case",price:1200,games:["Editing","1080p","1440p"]},
-      {id:8,tier:"mid",tierLabel:"1080p / 1440p White ARGB",cpu:"AMD Ryzen 7 2700X",gpu:"AORUS GTX 1080 Ti",cooler:"240mm AIO",mobo:"X470 Motherboard",ram:"32GB DDR4",storage:"512GB NVMe + 1TB HDD",pcCase:"White ARGB Case",price:900,games:["Fortnite","Warzone","GTA V"]},
-      {id:9,tier:"mid",tierLabel:"1080p Mainstream Gaming",cpu:"AMD Ryzen 5 3600",gpu:"ASUS RTX 3060 12GB",cooler:"Wraith Stealth",mobo:"B450 Motherboard",ram:"16GB DDR4",storage:"1TB SSD",pcCase:"Mid Tower",price:750,games:["Esports","Streaming","AAA"]},
-      {id:11,tier:"mid",tierLabel:"1080p / 1440p ROG Build",cpu:"AMD Ryzen 7 2700X",gpu:"RX 5700 XT 8GB",cooler:"Wraith Prism",mobo:"B350 Motherboard",ram:"16GB DDR4",storage:"500GB SSD + 1TB HDD",pcCase:"ROG Mid Tower",price:650,games:["1440p","Esports","Editing"]},
-      {id:12,tier:"mid",tierLabel:"1080p White Fishtank",cpu:"Intel Core i5-9400",gpu:"RX 6600 8GB",cooler:"Intel Stock Cooler",mobo:"B365M",ram:"16GB DDR4",storage:"1TB NVMe",pcCase:"White Fishtank",price:600,games:["1080p","Esports","Media"]},
-      {id:13,tier:"mid",tierLabel:"Alienware Triad Collector Rig",cpu:"Intel Core i7-5960X",gpu:"RX Vega 64 8GB",cooler:"Alienware 120mm AIO",mobo:"X99",ram:"32GB DDR4",storage:"512GB SSD",pcCase:"Alienware Area-51",price:950,games:["Collector","VR","1080p"]},
-      {id:14,tier:"mid",tierLabel:"1080p Liquid-Cooled Gaming",cpu:"Intel Core i7-7700K",gpu:"GTX 1070 Ti 8GB",cooler:"120mm AIO",mobo:"Z270 Motherboard",ram:"16GB DDR4",storage:"500GB SSD",pcCase:"RGB Mid Tower",price:550,games:["1080p","Esports","VR"]},
-      {id:16,tier:"starter",tierLabel:"Black Fishtank Starter Rig",cpu:"AMD Ryzen 5 2600",gpu:"GTX 1660 Super 6GB",cooler:"Wraith Stealth",mobo:"A320 Motherboard",ram:"16GB DDR4",storage:"240GB SSD",pcCase:"Black Fishtank",price:400,games:["Fortnite","Valorant","CS2"]},
-      {id:17,tier:"starter",tierLabel:"Esports Liquid-Cooled Build",cpu:"Intel Core i7-4930K",gpu:"GTX 980 4GB",cooler:"120mm AIO",mobo:"X79",ram:"16GB DDR3",storage:"480GB SSD",pcCase:"Compact RGB",price:350,games:["CS2","League","Older AAA"]},
-      {id:18,tier:"starter",tierLabel:"1080p Budget Esports PC",cpu:"Intel Core i5-6500",gpu:"Radeon R9 Nano 4GB",cooler:"Intel Stock",mobo:"H110",ram:"12GB DDR4",storage:"480GB SSD",pcCase:"Budget Tower",price:300,games:["Esports","1080p","Media"]},
-      {id:19,tier:"starter",tierLabel:"Dual Liquid-Cooled Budget Rig",cpu:"Intel Xeon X5675",gpu:"Liquid-Cooled R9 290 4GB",cooler:"Corsair 120mm AIO",mobo:"X58",ram:"24GB DDR3",storage:"480GB SSD",pcCase:"Spare Parts Rig",price:250,games:["Esports","Minecraft","Light Gaming"]},
-      {id:20,tier:"starter",tierLabel:"Windows 11 Home / School",cpu:"Intel Core i5-8400T",gpu:"RX 6400 4GB",cooler:"Intel Stock",mobo:"H310",ram:"8GB DDR4",storage:"256GB SSD",pcCase:"Compact Office Case",price:350,games:["School","Office","Light Gaming"]},
-      {id:21,tier:"starter",tierLabel:"Entry Builder / BYO Storage",cpu:"Intel Core i5-4690",gpu:"RX 560 4GB",cooler:"Intel Stock",mobo:"H81M",ram:"8GB DDR3",storage:"No Storage Included",pcCase:"Entry Tower",price:250,games:["School","Office","Entry Gaming"]}
-    ];
-
-    const soldSystems = [
-      {id:5,tierLabel:"Custom Wall-Mounted Showcase",cpu:"Intel Core i9-10850K",gpu:"Sapphire Toxic RX 6900 XT",cooler:"Noctua NH-U12A",mobo:"Z490 Motherboard",ram:"32GB DDR4",storage:"2TB NVMe",pcCase:"Wall-Mounted Case",price:2200,games:["Quad HD","VR","Creators"]},
-      {id:101,tierLabel:"1080p Compact Predator Build",cpu:"Intel Core i5-11400F",gpu:"RTX 3060 12GB",cooler:"Acer Predator Stock Cooler",mobo:"Acer OEM",ram:"16GB DDR4",storage:"1TB NVMe",pcCase:"Acer Predator Compact",price:850,games:["Fortnite","Warzone","Valorant"]},
-      {id:102,tierLabel:"8-Core Value Gaming PC",cpu:"Intel Xeon E5-1660 v3",gpu:"GTX 1080 8GB",cooler:"Hyper 212 Black",mobo:"ASUS X99-E",ram:"32GB DDR4",storage:"512GB SSD",pcCase:"Custom RGB Case",price:700,games:["1080p Gaming","Streaming","Workstation"]}
-    ];
-
-    const grid = document.getElementById("inventoryGrid"), soldGrid = document.getElementById("soldGrid");
-    const filterTabs = document.getElementById("filterTabs"), searchInput = document.getElementById("searchInput"), sortSelect = document.getElementById("sortSelect");
-    const modalBackdrop = document.getElementById("modalBackdrop"), closeModalBtn = document.getElementById("closeModal");
-    const inquiryForm = document.getElementById("inquiryForm"), customOrderForm = document.getElementById("customOrderForm");
-    let activeTier = "all", searchQuery = "", sortMode = "id-asc", selectedSystem = null, selectedIsSold = false;
-
-    function updateCounters() {
-      document.getElementById("navInStockBtn").textContent = `In-Stock PCs (${systems.length})`;
-      document.getElementById("filterAllBtn").textContent = `All Builds (${systems.length})`;
-      document.getElementById("statInStockCount").textContent = systems.length;
-      document.getElementById("navSoldBtn").textContent = `Previously Sold (${soldSystems.length})`;
-      document.getElementById("statSoldCount").textContent = soldSystems.length;
-    }
-
-    function switchPage(pageName) {
-      document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
-      const targetPage = document.getElementById("page-" + pageName), targetBtn = document.querySelector(`.nav-pill[data-page="${pageName}"]`);
-      if (targetPage) targetPage.classList.add("active");
-      if (targetBtn) targetBtn.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.getElementById("pageNav").addEventListener("click", (e) => { const btn = e.target.closest(".nav-pill"); if (btn) switchPage(btn.dataset.page); });
-    document.querySelector(".brand").addEventListener("click", () => switchPage("inventory"));
-
-    function buildCardHTML(sys, isSold) {
-      return `<article class="card"><div class="photo-slot" data-open="${sys.id}" data-sold="${isSold ? 1 : 0}">${sys.image ? `<img src="${sys.image}" alt="${sys.cpu} + ${sys.gpu}" />` : `<div class="cam-icon">&#128247;</div><span>${isSold ? "Verified Delivery" : `Build #${sys.id} Photos Coming Soon`}</span>`}</div><div class="card-body"><div><div class="card-top">${isSold ? `<span class="sold-badge">SOLD &bull; WINDSOR-ESSEX</span>` : `<span class="sys-id">Build #${sys.id}</span>`}<span class="tier-tag">${sys.tierLabel}</span></div><h3>${sys.cpu}</h3><div class="gpu-highlight">${sys.gpu}</div><div class="tag-row">${sys.games.map(g => `<span class="game-tag">${g}</span>`).join("")}</div><ul class="spec-list"><li><span>Memory</span><span>${sys.ram}</span></li><li><span>Storage</span><span>${sys.storage}</span></li><li><span>Cooling</span><span>${sys.cooler}</span></li><li><span>Case</span><span>${sys.pcCase}</span></li></ul></div><div class="card-footer"><div class="price">${isSold ? `<span style="font-size:.95rem;color:var(--success)">Delivered</span>` : `$${sys.price.toLocaleString()} <small>CAD</small>`}</div><div class="btn-group"><button type="button" class="btn btn-secondary" data-open="${sys.id}" data-sold="${isSold ? 1 : 0}">Specs</button><button type="button" class="btn btn-primary" data-open="${sys.id}" data-sold="${isSold ? 1 : 0}">${isSold ? "Build Similar" : "Inquire"}</button></div></div></div></article>`;
-    }
-
-    function renderCards() {
-      const filtered = systems.filter(sys => (activeTier === "all" || sys.tier === activeTier) && `${sys.cpu} ${sys.gpu} ${sys.ram} ${sys.pcCase} #${sys.id}`.toLowerCase().includes(searchQuery.toLowerCase()));
-      filtered.sort((a, b) => sortMode === "price-desc" ? (b.price - a.price || a.id - b.id) : sortMode === "price-asc" ? (a.price - b.price || a.id - b.id) : (a.id - b.id));
-      grid.innerHTML = filtered.length ? filtered.map(sys => buildCardHTML(sys, false)).join("") : `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:2rem">No builds match your search.</p>`;
-    }
-
-    function renderSoldCards() { soldGrid.innerHTML = soldSystems.map(sys => buildCardHTML(sys, true)).join(""); }
-
-    function openModal(id, isSold) {
-      selectedIsSold = isSold;
-      selectedSystem = (isSold ? soldSystems : systems).find(s => s.id === Number(id));
-      if (!selectedSystem) return;
-      document.getElementById("modalSysId").textContent = isSold ? `SOLD BUILD • ${selectedSystem.tierLabel}` : `Build #${selectedSystem.id} • ${selectedSystem.tierLabel}`;
-      document.getElementById("modalTitle").textContent = `${selectedSystem.cpu} + ${selectedSystem.gpu}`;
-      document.getElementById("modalPrice").textContent = isSold ? "Previously Sold (Request Similar Build)" : `$${selectedSystem.price.toLocaleString()} CAD`;
-      document.getElementById("modalSpecs").innerHTML = `<p><strong>Processor:</strong> ${selectedSystem.cpu}</p><p><strong>Graphics Card:</strong> ${selectedSystem.gpu}</p><p><strong>CPU Cooler:</strong> ${selectedSystem.cooler}</p><p><strong>Motherboard:</strong> ${selectedSystem.mobo}</p><p><strong>Memory:</strong> ${selectedSystem.ram}</p><p><strong>Storage:</strong> ${selectedSystem.storage}</p><p><strong>Case:</strong> ${selectedSystem.pcCase}</p>`;
-      document.getElementById("buyerMsg").value = isSold ? `Hi! I saw your previously sold ${selectedSystem.cpu} + ${selectedSystem.gpu} build. Can you quote something similar?` : `Hi! I'm interested in Build #${selectedSystem.id} (${selectedSystem.cpu} + ${selectedSystem.gpu}) listed at $${selectedSystem.price.toLocaleString()} CAD.`;
-      modalBackdrop.classList.add("open");
-    }
-
-    [grid, soldGrid].forEach(el => el.addEventListener("click", (e) => { const t = e.target.closest("[data-open]"); if (t) openModal(t.dataset.open, t.dataset.sold === "1"); }));
-    closeModalBtn.addEventListener("click", () => modalBackdrop.classList.remove("open"));
-    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
-    filterTabs.addEventListener("click", (e) => { const btn = e.target.closest(".filter-btn"); if (!btn) return; document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); activeTier = btn.dataset.tier; renderCards(); });
-    searchInput.addEventListener("input", (e) => { searchQuery = e.target.value; renderCards(); });
-    sortSelect.addEventListener("change", (e) => { sortMode = e.target.value; renderCards(); });
-
-    function launchSms(bodyText) { const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? "&" : "?"; window.location.href = `sms:${SHOP_PHONE}${sep}body=${encodeURIComponent(bodyText)}`; }
-
-    inquiryForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("buyerName").value.trim(), phone = document.getElementById("buyerPhone").value.trim(), msg = document.getElementById("buyerMsg").value.trim();
-      const label = selectedIsSold ? `Similar Build Request (${selectedSystem.cpu} + ${selectedSystem.gpu})` : `Build #${selectedSystem.id} ($${selectedSystem.price.toLocaleString()} CAD): ${selectedSystem.cpu} + ${selectedSystem.gpu}`;
-      modalBackdrop.classList.remove("open");
-      launchSms(`Canadian Ultimate PC Inquiry\nName: ${name}\nCallback: ${phone}\n${label}\nNote: ${msg}`);
-    });
-
-    customOrderForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("custName").value.trim(), phone = document.getElementById("custPhone").value.trim(), budget = document.getElementById("custBudget").value, details = document.getElementById("custDetails").value.trim();
-      launchSms(`Canadian Ultimate PC Custom Quote\nName: ${name}\nCallback: ${phone}\nBudget: ${budget}\nSpecs/Games: ${details}`);
-    });
-
-    updateCounters();
-    renderCards();
-    renderSoldCards();
-  </script>
-</body>
-</html>
+<div class="top-bar">Windsor-Essex County, ON &bull; Local Pickup &amp; Live Power-On Demos &bull; Text or Call <a href="tel:+15198170957">519-817-0957</a></div>
+<header><div class="nav-container"><div class="brand" id="brand"><div class="brand-badge">CUPC</div><div><h1>Canadian <span>Ultimate PC</span></h1><p>The Passionate Builders</p></div></div><nav class="page-nav" id="pageNav"><button class="nav-pill active" data-page="inventory" id="navInStockBtn"></button><button class="nav-pill" data-page="sold" id="navSoldBtn"></button><button class="nav-pill" data-page="standards">Our Standards</button><button class="nav-pill" data-page="custom">Custom Orders</button></nav></div></header>
+<section class="page-view active" id="page-inventory"><div class="inventory-banner"><div><h2>In-Stock Gaming &amp; Workstation PCs</h2><p>Every system is built, thermally stress-tested, and ready for live in-person demo in Windsor-Essex.</p></div><div class="stats-strip"><div class="stat-box"><strong id="statInStockCount"></strong><span>Builds Ready</span></div><div class="stat-box"><strong>$250 – $3,950</strong><span>CAD Range</span></div><div class="stat-box"><strong>Windsor, ON</strong><span>Local Pickup</span></div></div></div><div class="controls"><div class="filter-tabs" id="filterTabs"><button class="filter-btn active" data-tier="all" id="filterAllBtn"></button><button class="filter-btn" data-tier="ultra">1440p / 4K Flagship</button><button class="filter-btn" data-tier="mid">1080p High / 1440p</button><button class="filter-btn" data-tier="starter">Budget &amp; Esports</button></div><div class="search-sort"><input type="search" id="searchInput" placeholder="Search CPU, GPU (e.g. RX 5700 XT, RTX)..."><select id="sortSelect"><option value="id-asc">Build # (Low to High)</option><option value="price-desc">Price: High to Low</option><option value="price-asc">Price: Low to High</option></select></div></div><main class="grid" id="inventoryGrid"></main></section>
+<section class="page-view" id="page-sold"><div class="inventory-banner"><div><h2>Previously Sold Computers</h2><p>Custom gaming and workstation builds recently stress-tested, demonstrated, and delivered across Windsor-Essex.</p></div><div class="stats-strip"><div class="stat-box"><strong id="statSoldCount"></strong><span>Systems Delivered</span></div><div class="stat-box"><strong>100%</strong><span>Live Demo Verified</span></div></div></div><main class="grid" id="soldGrid"></main></section>
+<section class="page-view" id="page-standards"><div class="section-header"><h2>The Canadian Ultimate PC Standard</h2><p>We build computers the way enthusiasts expect them—properly cooled, cleanly wired, and verified under full load before sale.</p></div><div class="pillars-grid"><div class="pillar-card"><h3>1. Full-Load Thermal Stress Testing</h3><p>Every desktop goes through multi-hour CPU and GPU load testing to verify clock stability, safe temperatures, and quiet operation.</p></div><div class="pillar-card"><h3>2. Clean, Bloat-Free Windows Setup</h3><p>Systems with storage receive a fresh, updated Windows installation with current chipset and GPU drivers—zero trialware.</p></div><div class="pillar-card"><h3>3. Live In-Person Power-On Demo</h3><p>Pick up locally in Windsor-Essex and watch your PC boot, run benchmarks, and verify every spec live before paying.</p></div><div class="pillar-card"><h3>4. Transparent CAD Pricing</h3><p>All prices are listed upfront in Canadian Dollars with zero hidden fees. Cash or Interac e-Transfer accepted at pickup.</p></div></div><div class="checklist-box"><h3>Pre-Sale Bench Inspection Checklist</h3><ul class="checklist-grid"><li>Fresh high-performance thermal paste applied</li><li>BIOS updated &amp; memory XMP/DOCP profiles verified</li><li>Dual-channel / Quad-channel RAM configuration tested</li><li>All USB, audio, Ethernet, and GPU outputs verified</li><li>Interior dust-free detailing &amp; tidy cable routing</li><li>Direct phone/text support at 519-817-0957</li></ul></div></section>
+<section class="page-view" id="page-custom"><div class="section-header"><h2>Custom PC Builds &amp; Part Sourcing</h2><p>Looking for a specific colour theme, case style, or target frame rate? Tell us your budget in CAD and request a custom quote.</p></div><div class="custom-layout"><div class="custom-card"><h3>Popular Custom Build Tiers (CAD)</h3><div class="tier-item"><strong>$600 – $950 CAD • 1080p High-FPS &amp; Esports</strong><span>Great for Fortnite, Warzone, Valorant, CS2, and GTA V.</span></div><div class="tier-item"><strong>$1,100 – $1,850 CAD • 1440p Ultra &amp; Streaming</strong><span>High-refresh 1440p gaming, liquid cooling options, NVMe storage, and modern graphics.</span></div><div class="tier-item"><strong>$2,200 – $4,000+ CAD • 4K Flagship &amp; Creator</strong><span>Top-tier i7/i9 or Ryzen X3D processors paired with flagship graphics.</span></div></div><div class="custom-card"><h3>Request a Custom Build Quote</h3><form id="customOrderForm"><div class="form-group"><label for="custName">Your Name *</label><input id="custName" required placeholder="e.g. Jordan"></div><div class="form-group"><label for="custPhone">Your Callback Phone Number *</label><input id="custPhone" type="tel" required placeholder="e.g. 519-555-0142"></div><div class="form-group"><label for="custBudget">Target Budget (CAD)</label><select id="custBudget"><option>$500 – $800 CAD</option><option>$800 – $1,300 CAD</option><option>$1,300 – $2,000 CAD</option><option>$2,000+ CAD</option></select></div><div class="form-group"><label for="custDetails">Games / Software / Colour Preferences</label><textarea id="custDetails" rows="3" required placeholder="Games, apps, case colour, etc."></textarea></div><button class="btn btn-primary" style="width:100%">Send Custom Quote via Text (519-817-0957)</button></form></div></div></section>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><button class="close-modal" id="closeModal" aria-label="Close">&times;</button><span class="sys-id" id="modalSysId"></span><h3 id="modalTitle"></h3><div class="modal-price" id="modalPrice"></div><div class="modal-specs" id="modalSpecs"></div><form id="inquiryForm"><div class="form-group"><label for="buyerName">Your Name *</label><input id="buyerName" required placeholder="Enter your name"></div><div class="form-group"><label for="buyerPhone">Your Callback Phone Number *</label><input id="buyerPhone" type="tel" required placeholder="e.g. 519-555-0199"></div><div class="form-group"><label for="buyerMsg">Message / Pickup Question</label><textarea id="buyerMsg" rows="3"></textarea></div><button class="btn btn-primary" style="width:100%">Send Text Message Inquiry to 519-817-0957</button></form></div></div>
+<footer><strong>Canadian Ultimate PC — The Passionate Builders</strong> &bull; Windsor-Essex County, Ontario &bull; Direct Line: <strong>519-817-0957</strong></footer>
+<script>
+const SHOP_PHONE='+15198170957';
+const systems=[
+{id:1,tier:'ultra',tierLabel:'4K Flagship Showcase',cpu:'Intel Core i9-13900K',gpu:'Liquid-Cooled NVIDIA GeForce RTX 5080',cooler:'Lian Li 360mm AIO',mobo:'Z790 Motherboard',ram:'64GB DDR5',storage:'2TB NVMe SSD',pcCase:'Premium Showcase Case',price:3950,games:['4K Gaming','Creator','AI']},
+{id:2,tier:'ultra',tierLabel:'1440p Ultra / 4K Enthusiast',cpu:'Intel Core i7-13700F',gpu:'AMD Radeon RX 9070 XT 16GB',cooler:'360mm White Liquid Cooler',mobo:'Z690 Motherboard',ram:'32GB DDR5',storage:'2TB NVMe SSD',pcCase:'Fishtank Case',price:2450,games:['Warzone','Cyberpunk','Forza']},
+{id:3,tier:'ultra',tierLabel:'1440p Ultra / 4K Flagship',cpu:'AMD Ryzen 7 5800X',gpu:'MSI RTX 5070',cooler:'Thermalright 120 SE',mobo:'X570 Motherboard',ram:'32GB DDR4',storage:'2TB NVMe SSD',pcCase:'High-Airflow Case',price:2100,games:['1440p Ultra','4K','Creators']},
+{id:6,tier:'ultra',tierLabel:'1440p White Fishtank Build',cpu:'AMD Ryzen 7 3800X',gpu:'NVIDIA RTX 3070 Ti',cooler:'240mm NZXT AIO',mobo:'B450 Motherboard',ram:'32GB DDR4',storage:'1TB NVMe',pcCase:'White Fishtank',price:1500,games:['1440p Gaming','VR','Streaming']},
+{id:7,tier:'mid',tierLabel:'Workstation & Gaming',cpu:'Intel Core i7-7820X',gpu:'GTX 1080 Ti 11GB',cooler:'280mm AIO',mobo:'X299 Motherboard',ram:'32GB DDR4',storage:'1TB NVMe + 2TB HDD',pcCase:'Workstation Case',price:1200,games:['Editing','1080p','1440p'],image:'images/750.jpg'},
+{id:13,tier:'mid',tierLabel:'Alienware Triad Collector Rig',cpu:'Intel Core i7-5960X',gpu:'RX Vega 64 8GB',cooler:'Alienware 120mm AIO',mobo:'X99',ram:'32GB DDR4',storage:'512GB SSD',pcCase:'Alienware Area-51',price:950,games:['Collector','VR','1080p'],image:'images/575.jpg'},
+{id:14,tier:'mid',tierLabel:'1080p Liquid-Cooled Gaming',cpu:'Intel Core i7-7700K',gpu:'GTX 1070 Ti 8GB',cooler:'120mm AIO',mobo:'Z270 Motherboard',ram:'16GB DDR4',storage:'500GB SSD',pcCase:'RGB Mid Tower',price:550,games:['1080p','Esports','VR']},
+{id:16,tier:'starter',tierLabel:'Black Fishtank Starter Rig',cpu:'AMD Ryzen 5 2600',gpu:'GTX 1660 Super 6GB',cooler:'Wraith Stealth',mobo:'A320 Motherboard',ram:'16GB DDR4',storage:'240GB SSD',pcCase:'Black Fishtank',price:400,games:['Fortnite','Valorant','CS2']},
+{id:17,tier:'starter',tierLabel:'Esports Liquid-Cooled Build',cpu:'Intel Core i7-4930K',gpu:'GTX 980 4GB',cooler:'120mm AIO',mobo:'X79',ram:'16GB DDR3',storage:'480GB SSD',pcCase:'Compact RGB',price:350,games:['CS2','League','Older AAA']},
+{id:18,tier:'starter',tierLabel:'1080p Budget Esports PC',cpu:'Intel Core i5-6500',gpu:'Radeon R9 Nano 4GB',cooler:'Intel Stock',mobo:'H110',ram:'12GB DDR4',storage:'480GB SSD',pcCase:'Budget Tower',price:300,games:['Esports','1080p','Media']},
+{id:19,tier:'starter',tierLabel:'Dual Liquid-Cooled Budget Rig',cpu:'Intel Xeon X5675',gpu:'Liquid-Cooled R9 290 4GB',cooler:'Corsair 120mm AIO',mobo:'X58',ram:'24GB DDR3',storage:'480GB SSD',pcCase:'Spare Parts Rig',price:250,games:['Esports','Minecraft','Light Gaming'],image:'images/325.jpg'},
+{id:20,tier:'starter',tierLabel:'Windows 11 Home / School',cpu:'Intel Core i5-8400T',gpu:'RX 6400 4GB',cooler:'Intel Stock',mobo:'H310',ram:'8GB DDR4',storage:'256GB SSD',pcCase:'Compact Office Case',price:350,games:['School','Office','Light Gaming']},
+{id:21,tier:'starter',tierLabel:'Entry Builder / BYO Storage',cpu:'Intel Core i5-4690',gpu:'RX 560 4GB',cooler:'Intel Stock',mobo:'H81M',ram:'8GB DDR3',storage:'No Storage Included',pcCase:'Entry Tower',price:250,games:['School','Office','Entry Gaming']}
+];
+const soldSystems=[
+{id:5,tierLabel:'Custom Wall-Mounted Showcase',cpu:'Intel Core i9-10850K',gpu:'Sapphire Toxic RX 6900 XT',cooler:'Noctua NH-U12A',mobo:'Z490 Motherboard',ram:'32GB DDR4',storage:'2TB NVMe',pcCase:'Wall-Mounted Case',price:2200,games:['Quad HD','VR','Creators'],image:'images/1300.png'},
+{id:4,tierLabel:'1440p High-Refresh Enthusiast',cpu:'AMD Ryzen 5 5600X3D',gpu:'ASUS RTX 4070 12GB',cooler:'NZXT 280mm LCD AIO',mobo:'B550 Motherboard',ram:'32GB DDR4',storage:'1TB NVMe',pcCase:'Premium RGB Case',price:1750,games:['Fortnite','Warzone','Valorant'],image:'images/1500.jpg'},
+{id:8,tierLabel:'1080p / 1440p White ARGB',cpu:'AMD Ryzen 7 2700X',gpu:'AORUS GTX 1080 Ti',cooler:'240mm AIO',mobo:'X470 Motherboard',ram:'32GB DDR4',storage:'512GB NVMe + 1TB HDD',pcCase:'White ARGB Case',price:900,games:['Fortnite','Warzone','GTA V']},
+{id:9,tierLabel:'1080p Mainstream Gaming',cpu:'AMD Ryzen 5 3600',gpu:'ASUS RTX 3060 12GB',cooler:'Wraith Stealth',mobo:'B450 Motherboard',ram:'16GB DDR4',storage:'1TB SSD',pcCase:'Mid Tower',price:750,games:['Esports','Streaming','AAA']},
+{id:11,tierLabel:'1080p / 1440p ROG Build',cpu:'AMD Ryzen 7 2700X',gpu:'RX 5700 XT 8GB',cooler:'Wraith Prism',mobo:'B350 Motherboard',ram:'16GB DDR4',storage:'500GB SSD + 1TB HDD',pcCase:'ROG Mid Tower',price:650,games:['1440p','Esports','Editing']},
+{id:12,tierLabel:'1080p White Fishtank',cpu:'Intel Core i5-9400',gpu:'RX 6600 8GB',cooler:'Intel Stock Cooler',mobo:'B365M',ram:'16GB DDR4',storage:'1TB NVMe',pcCase:'White Fishtank',price:600,games:['1080p','Esports','Media']},
+{id:101,tierLabel:'1080p Compact Predator Build',cpu:'Intel Core i5-11400F',gpu:'RTX 3060 12GB',cooler:'Acer Predator Stock Cooler',mobo:'Acer OEM',ram:'16GB DDR4',storage:'1TB NVMe',pcCase:'Acer Predator Compact',price:850,games:['Fortnite','Warzone','Valorant'],image:'images/675.png'},
+{id:102,tierLabel:'8-Core Value Gaming PC',cpu:'Intel Xeon E5-1660 v3',gpu:'GTX 1080 8GB',cooler:'Hyper 212 Black',mobo:'ASUS X99-E',ram:'32GB DDR4',storage:'512GB SSD',pcCase:'Custom RGB Case',price:700,games:['1080p Gaming','Streaming','Workstation'],image:'images/525.jpg'}
+];
+const grid=document.getElementById('inventoryGrid'),soldGrid=document.getElementById('soldGrid'),backdrop=document.getElementById('modalBackdrop');let activeTier='all',query='',sort='id-asc',selected=null,isSold=false;
+function counters(){document.getElementById('navInStockBtn').textContent=`In-Stock PCs (${systems.length})`;document.getElementById('navSoldBtn').textContent=`Previously Sold (${soldSystems.length})`;document.getElementById('filterAllBtn').textContent=`All Builds (${systems.length})`;document.getElementById('statInStockCount').textContent=systems.length;document.getElementById('statSoldCount').textContent=soldSystems.length}
+function card(s,sold){return `<article class="card"><div class="photo-slot" data-open="${s.id}" data-sold="${sold}">${s.image?`<img src="${s.image}" alt="Build ${s.id}: ${s.cpu} + ${s.gpu}">`:`<span>📷</span><span>${sold?'Verified Delivery':`Build #${s.id} Photos Coming Soon`}</span>`}</div><div class="card-body"><div class="card-top">${sold?'<span class="sold-badge">SOLD • WINDSOR-ESSEX</span>':`<span class="sys-id">Build #${s.id}</span>`}<span class="tier-tag">${s.tierLabel}</span></div><h3>${s.cpu}</h3><div class="gpu-highlight">${s.gpu}</div><div class="tag-row">${s.games.map(g=>`<span class="game-tag">${g}</span>`).join('')}</div><ul class="spec-list"><li><span>Memory</span><span>${s.ram}</span></li><li><span>Storage</span><span>${s.storage}</span></li><li><span>Cooling</span><span>${s.cooler}</span></li><li><span>Case</span><span>${s.pcCase}</span></li></ul><div class="card-footer"><div class="price">${sold?'<span style="color:var(--success)">Delivered</span>':`$${s.price.toLocaleString()} <small>CAD</small>`}</div><div class="btn-group"><button class="btn btn-secondary" data-open="${s.id}" data-sold="${sold}">Specs</button><button class="btn btn-primary" data-open="${s.id}" data-sold="${sold}">${sold?'Build Similar':'Inquire'}</button></div></div></div></article>`}
+function render(){let list=systems.filter(s=>(activeTier==='all'||s.tier===activeTier)&&`${s.cpu} ${s.gpu} ${s.ram} ${s.pcCase} ${s.id}`.toLowerCase().includes(query.toLowerCase()));list.sort((a,b)=>sort==='price-desc'?b.price-a.price:sort==='price-asc'?a.price-b.price:a.id-b.id);grid.innerHTML=list.map(s=>card(s,false)).join('')||'<p>No builds match your search.</p>';soldGrid.innerHTML=soldSystems.map(s=>card(s,true)).join('')}
+document.getElementById('pageNav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b)return;document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav-pill').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+b.dataset.page).classList.add('active');b.classList.add('active');scrollTo(0,0)});document.getElementById('brand').onclick=()=>document.querySelector('[data-page="inventory"]').click();document.getElementById('filterTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tier]');if(!b)return;document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeTier=b.dataset.tier;render()});document.getElementById('searchInput').addEventListener('input',e=>{query=e.target.value;render()});document.getElementById('sortSelect').addEventListener('change',e=>{sort=e.target.value;render()});document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;isSold=b.dataset.sold==='true';selected=(isSold?soldSystems:systems).find(s=>s.id===Number(b.dataset.open));if(!selected)return;document.getElementById('modalSysId').textContent=isSold?`SOLD BUILD • ${selected.tierLabel}`:`Build #${selected.id} • ${selected.tierLabel}`;document.getElementById('modalTitle').textContent=`${selected.cpu} + ${selected.gpu}`;document.getElementById('modalPrice').textContent=isSold?'Previously Sold (Request Similar Build)':`$${selected.price.toLocaleString()} CAD`;document.getElementById('modalSpecs').innerHTML=`<p><b>Processor:</b> ${selected.cpu}</p><p><b>Graphics:</b> ${selected.gpu}</p><p><b>Cooler:</b> ${selected.cooler}</p><p><b>Motherboard:</b> ${selected.mobo}</p><p><b>Memory:</b> ${selected.ram}</p><p><b>Storage:</b> ${selected.storage}</p><p><b>Case:</b> ${selected.pcCase}</p>`;document.getElementById('buyerMsg').value=isSold?`Hi! I saw your previously sold ${selected.cpu} + ${selected.gpu} build. Can you quote something similar?`:`Hi! I'm interested in Build #${selected.id} (${selected.cpu} + ${selected.gpu}) for $${selected.price.toLocaleString()} CAD.`;backdrop.classList.add('open')});document.getElementById('closeModal').onclick=()=>backdrop.classList.remove('open');backdrop.addEventListener('click',e=>{if(e.target===backdrop)backdrop.classList.remove('open')});function sms(text){const sep=/iPad|iPhone|iPod/.test(navigator.userAgent)?'&':'?';location.href=`sms:${SHOP_PHONE}${sep}body=${encodeURIComponent(text)}`}document.getElementById('inquiryForm').addEventListener('submit',e=>{e.preventDefault();let name=document.getElementById('buyerName').value.trim(),phone=document.getElementById('buyerPhone').value.trim(),msg=document.getElementById('buyerMsg').value.trim();let label=isSold?`Similar Build Request (${selected.cpu} + ${selected.gpu})`:`Build #${selected.id} ($${selected.price.toLocaleString()} CAD): ${selected.cpu} + ${selected.gpu}`;backdrop.classList.remove('open');sms(`Canadian Ultimate PC Inquiry\nName: ${name}\nCallback: ${phone}\n${label}\nNote: ${msg}`)});document.getElementById('customOrderForm').addEventListener('submit',e=>{e.preventDefault();sms(`Canadian Ultimate PC Custom Quote\nName: ${document.getElementById('custName').value.trim()}\nCallback: ${document.getElementById('custPhone').value.trim()}\nBudget: ${document.getElementById('custBudget').value}\nSpecs/Games: ${document.getElementById('custDetails').value.trim()}`)});counters();render();
+</script></body></html>
